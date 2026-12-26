@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string] $AttemptId,
     [string] $ReportedAttemptId = '',
     [switch] $WriteAutonomousState,
+    [string] $SeriesInput,
     [Parameter(Mandatory)][string] $Worktree,
     [Parameter(Mandatory)][string] $ResultFile,
     [ValidateSet('Completed', 'ReadyForMerge', 'Failed')]
@@ -25,16 +26,28 @@ if ($Mode -eq 'Failed') {
     Write-Error "Intentional fixture failure for $WorkerId"
 }
 
-$artifact = Join-Path $Worktree "result-$WorkerId.md"
-"# Result $WorkerId`n`nCampaign: $CampaignId`n" |
-    Set-Content -LiteralPath $artifact -Encoding utf8NoBOM
-& git -C $Worktree add -- "result-$WorkerId.md"
-if ($LASTEXITCODE -ne 0) {
-    throw 'git add failed'
-}
-& git -C $Worktree commit -m "test: complete $WorkerId" | Out-Null
-if ($LASTEXITCODE -ne 0) {
-    throw 'git commit failed'
+if ($SeriesInput) {
+    $WriteAutonomousState = $true
+    $number = [int]([IO.File]::ReadAllText($SeriesInput).Trim())
+    $previous = if ($number -eq 1) { 'seed' } else {
+        [IO.File]::ReadAllText((Join-Path $Worktree "volume-$($number - 1).txt"))
+    }
+    $artifact = Join-Path $Worktree "volume-$number.txt"
+    [IO.File]::WriteAllText($artifact, "$previous/$number")
+    [IO.File]::WriteAllText((Join-Path $Worktree "extra-$number.txt"),$RunId)
+    if (Test-Path -LiteralPath (Join-Path $Worktree "fail-$number")) { exit 19 }
+} else {
+    $artifact = Join-Path $Worktree "result-$WorkerId.md"
+    "# Result $WorkerId`n`nCampaign: $CampaignId`n" |
+        Set-Content -LiteralPath $artifact -Encoding utf8NoBOM
+    & git -C $Worktree add -- "result-$WorkerId.md"
+    if ($LASTEXITCODE -ne 0) {
+        throw 'git add failed'
+    }
+    & git -C $Worktree commit -m "test: complete $WorkerId" | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        throw 'git commit failed'
+    }
 }
 $head = (& git -C $Worktree rev-parse HEAD).Trim()
 $handoffResults = @()
@@ -72,12 +85,12 @@ $parent = Split-Path -Parent $ResultFile
 $stateRelative = 'N/A'
 $stateHash = 'N/A'
 if ($WriteAutonomousState) {
-    $stateRelative = 'specs/fixture/autonomous-run-state.json'
+    $stateRelative = if ($SeriesInput) { "specs/$RunId/autonomous-run-state.json" } else { 'specs/fixture/autonomous-run-state.json' }
     $statePath = Join-Path $Worktree $stateRelative
     [void](New-Item -ItemType Directory -Path (Split-Path -Parent $statePath) -Force)
     $branch = (& git -C $Worktree branch --show-current).Trim()
     [ordered]@{
-        schemaVersion = '1.1'; runId = $RunId; featurePath = 'specs/fixture'; branch = $branch
+        schemaVersion = '1.1'; runId = $RunId; featurePath = ($stateRelative -replace '/autonomous-run-state.json$', ''); branch = $branch
         deliveryMode = 'LocalImplementation'; authorityRevalidationRequired = $false
         stage = 'Validate'; status = 'Completed'; checkpointCommit = 'N/A'; acceptedArtifacts = @()
         tasks = [ordered]@{ path = 'N/A'; sha256 = 'N/A'; completed = 0; total = 0 }
@@ -100,7 +113,7 @@ if ($WriteAutonomousState) {
     headSha = $head
     autonomousStatePath = $stateRelative
     autonomousStateSha256 = $stateHash
-    evidencePath = "result-$WorkerId.md"
+    evidencePath = [IO.Path]::GetFileName($artifact)
     prUrl = if ($Mode -eq 'ReadyForMerge') { "https://example.invalid/pr/$WorkerId" } else { $null }
     handoffs = @($handoffResults)
     summary = 'Deterministic fixture completed.'
