@@ -48,3 +48,42 @@ EN: Coordinate multiple authorized feature runs with isolated working copies. Th
 Keep technical field names and states unchanged; never alter them just to pass.
 See the [English reader path](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/main/docs/user-guide.EN.md)
 for introduction, terms, example, result and troubleshooting.
+
+## Optionale lokale Serie / Optional local series
+
+Je Schritt `runId`, `featureInput`, `normalizedSha256`, `handoffPath` und
+gegebenenfalls `handoffFiles` sowie `resourceKey` angeben. Vorgänger,
+Versuch, Status, Werkzeug, Ergebnis und Rohprüfwerte getrennt belegen.
+In `LocalImplementation` bleiben alle Schritte im selben Arbeitsordner.
+Persönliche Abnahme, Veröffentlichung und Bereinigung separat entscheiden.
+
+Per step supply `runId`, `featureInput`, `normalizedSha256`, `handoffPath`
+and optional `handoffFiles` and `resourceKey`. Record predecessor, attempt,
+status, tool, result and raw digests separately. In `LocalImplementation`
+all steps share one worktree. Keep human acceptance, publication and cleanup
+separate.
+
+## Optionale Laufstatistik / Optional run statistics
+
+DE: Bei aktivierter Statistik jede tatsächlich ausgeführte Aufgabe der Serie
+mit Lauf-, Serien- und Feature-ID dem Kampagnen- und Worker-Ergebnis zuordnen.
+SHA-256 von Laufzustand und Ergebnis sichern. Pro Feature einmal zählen.
+Kampagnenhülle, geplante Zuweisung und Wiederholungsversuche zählen nicht.
+Zeitliche Überschneidung allein belegt keinen Kampagnenlauf.
+
+EN: When statistics are enabled, link each executed feature in a series by
+run, series and feature ID to its campaign and worker result. Retain the state
+and result SHA-256 digests. Count each feature once. Exclude campaign containers,
+planned assignments and retries. Time overlap alone does not prove campaign execution.
+
+DE: Bearbeitet ein Worker zwei Features nacheinander in einer Kampagne,
+zählen zwei belegte Ausführungen als `parallel`. Ein bloß gestartetes drittes
+Feature bleibt `started` mit Modus `unknown` und zählt noch nicht als
+Ausführung. Behalte die Identität beim Worker-Wechsel. Prüfe die Originale
+vor der Bereinigung. Die Vorlage startet keine Messung.
+
+EN: When one worker executes two campaign features in sequence, both evidenced
+executions count as `parallel`. A third feature that only started remains
+`started` with mode `unknown` and does not count towards executions. Preserve
+identity across worker changes. Verify originals before cleanup. This template
+does not start measurement.

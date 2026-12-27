@@ -1,5 +1,9 @@
 # Erste Kampagne / First Campaign
 
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
+
+From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
+
 [Handbuch / Manual](README.md) | [Topologien / Topologies](topologies-and-scheduling.md)
 
 ## Deutsch
@@ -14,11 +18,11 @@
 6. Delivery-Modus und Remote-Berechtigungen sind ausdruecklich delegiert.
 7. `maxConcurrency` liegt zwischen `1` und `3`.
 
-### Installationsreihenfolge
+### Installationsreihenfolge nach Archivfreigabe / Install after archive release
 
 ```bash
 specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip --priority 70
-specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.2.13.zip --priority 80
+specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.0.zip --priority 80
 ```
 
 ```bash

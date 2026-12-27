@@ -1,10 +1,12 @@
 # Nutzungsleitfaden: parallel-autonomous-run-governance
 
-<!-- current-package: 0.2.13 -->
+Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
 
-Paketkennung: **v0.2.13**. [Vorbereitung und Veröffentlichungsgrenze](release-0.2.13-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+<!-- current-package: 0.3.0 -->
 
-<span lang="en">Package identity: v0.2.13. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Paketkennung: **v0.3.0**. [Vorbereitung und Veröffentlichungsgrenze](release-0.3.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+
+<span lang="en">Package identity: v0.3.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
 

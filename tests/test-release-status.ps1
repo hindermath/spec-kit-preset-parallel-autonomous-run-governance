@@ -35,7 +35,9 @@ function Test-ReleasePreparation {
             $Value.sourceCommit -cmatch '^[a-f0-9]{40}$' -and
             $Value.externalPublicationEvidence -ceq
                 "https://github.com/hindermath/spec-kit-preset-$Id/releases/tag/v$PackageVersion" -and
-            $Value.runtimeChanged -is [bool] -and $Value.runtimeChanged -eq $MetadataCorrection -and
+            $Value.runtimeChanged -is [bool] -and $Value.runtimeChanged -eq ($MetadataCorrection -or $PackageVersion -ceq '0.3.0') -and
+            ($PackageVersion -cne '0.3.0' -or ($Value.changeKind -ceq 'OptionalLocalWorkerSeries' -and
+                -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))) -and
             (-not $MetadataCorrection -or ($Value.metadataCorrectionApproved -is [bool] -and
                 $Value.metadataCorrectionApproved -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))) -and
             $Value.generatorSchemaChanged -is [bool] -and -not $Value.generatorSchemaChanged
@@ -111,7 +113,7 @@ Assert-ReleaseStatus ($fixture.version -ceq $packageVersion -and [version]$versi
 $preparation = Get-Content (Join-Path $root "docs/release-$packageVersion-preparation.json") -Raw | ConvertFrom-Json
 Assert-ReleaseStatus ($preparation.presetId -ceq $id -and $preparation.packageVersion -ceq $packageVersion -and
     $preparation.historicalPublicationVersion -ceq $version -and $preparation.candidate_status -ceq 'Prepared' -and
-    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq $expectedMetadataCorrection -and
+    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq ($expectedMetadataCorrection -or $packageVersion -ceq '0.3.0') -and
     -not $preparation.generatorSchemaChanged) 'preparation is separate from actual publication'
 Assert-ReleaseStatus (Test-ReleasePreparation $preparation $id $packageVersion $version $expectedMetadataCorrection) 'strict preparation binding'
 foreach ($mutate in @(

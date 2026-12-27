@@ -58,3 +58,17 @@ inputs, but every worker still needs an applicability row.
   first-use terminology, prior-knowledge limits, and text-first dependency,
   status, decision, and next-action information were preserved. Campaign
   coordination must not replace these rules with provider-specific defaults.
+
+## Optionale lokale Serie / Optional local series
+
+Je Schritt `runId`, `featureInput`, `normalizedSha256`, `handoffPath` und
+gegebenenfalls `handoffFiles` sowie `resourceKey` angeben. Vorgänger,
+Versuch, Status, Werkzeug, Ergebnis und Rohprüfwerte getrennt belegen.
+In `LocalImplementation` bleiben alle Schritte im selben Arbeitsordner.
+Persönliche Abnahme, Veröffentlichung und Bereinigung separat entscheiden.
+
+Per step supply `runId`, `featureInput`, `normalizedSha256`, `handoffPath`
+and optional `handoffFiles` and `resourceKey`. Record predecessor, attempt,
+status, tool, result and raw digests separately. In `LocalImplementation`
+all steps share one worktree. Keep human acceptance, publication and cleanup
+separate.

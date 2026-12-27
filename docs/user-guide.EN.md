@@ -1,8 +1,10 @@
 # User guide: parallel-autonomous-run-governance
 
-<!-- current-package: 0.2.13 -->
+From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
 
-Package identity: **v0.2.13**. [Preparation and publication boundary](release-0.2.13-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+<!-- current-package: 0.3.0 -->
+
+Package identity: **v0.3.0**. [Preparation and publication boundary](release-0.3.0-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
 
