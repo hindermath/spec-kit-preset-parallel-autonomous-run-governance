@@ -8,11 +8,11 @@ Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner 
 
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
 
-<!-- current-package: 0.4.0 -->
+<!-- current-package: 0.4.1 -->
 
-DE: Parallel 0.4.0 benötigt Autonomous ab 0.6.0, Zustand und Worker-Ergebnis 1.2 und geplante Dokumentpfade. Alte Ergebnisse bleiben historische Nachweise. Für neue Aufträge das Manifest ergänzen und neu validieren.
+DE: Parallel 0.4.1 benötigt Autonomous ab 0.6.0, Zustand und Worker-Ergebnis 1.2 und geplante Dokumentpfade. Alte Ergebnisse bleiben historische Nachweise. Für neue Aufträge das Manifest ergänzen und neu validieren.
 
-EN: Parallel 0.4.0 requires Autonomous 0.6.0 or later, Autonomous state and worker result 1.2 and planned documentation paths. Old results remain historical evidence. Update and validate the manifest before starting a new campaign.
+EN: Parallel 0.4.1 requires Autonomous 0.6.0 or later, Autonomous state and worker result 1.2 and planned documentation paths. Old results remain historical evidence. Update and validate the manifest before starting a new campaign.
 
 DE: Paket 0.2.8 ist inzwischen regulär veröffentlicht; [historischer Release-Abschluss](release-0.2.8-validation.md). Die unten datierten Tabellen bewahren den historischen Prüfstand vor Veröffentlichung. Mindestversion, Beispielkombination und tatsächlich geprüfte Kombination bleiben getrennt; dieser Nachlauf behauptet keinen neuen Kombinationstest.
 

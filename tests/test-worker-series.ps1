@@ -30,7 +30,7 @@ function Invoke-SeriesAction($Action, [switch] $Reject) {
     $output = @(& pwsh -NoProfile -File $coordinator -Action $Action -Manifest $manifest -RunnerConfig $config -RuntimeRoot $runtime 2>&1)
     Assert-Series (($LASTEXITCODE -ne 0) -eq $Reject.IsPresent) "$Action returned $LASTEXITCODE. $output"
 }
-function New-SeriesWorker($Id,$Length) {
+function Get-SeriesWorkerFixture($Id,$Length) {
     $items = @(foreach ($n in 1..$Length) {
         @{
             runId = [guid]::NewGuid().ToString()
@@ -78,7 +78,7 @@ try {
     $campaign = @{
         schemaVersion='1.2'; campaignId=[guid]::NewGuid().ToString(); name='library'; topology='IndependentFeatures'
         deliveryMode='LocalImplementation'; maxConcurrency=2; runnerProfile='local'; requireAutonomousPreset=$true
-        intakeReview=@{required=$false}; workers=@((New-SeriesWorker 'short' 2),(New-SeriesWorker 'long' 3))
+        intakeReview=@{required=$false}; workers=@((Get-SeriesWorkerFixture 'short' 2),(Get-SeriesWorkerFixture 'long' 3))
         consolidation=@{mergeOrder=@('short','long'); humanSelectionRequired=$false; allReadyBarrier=$true}
     }
     foreach ($worker in $campaign.workers) { $worker.series[1].documentationWrites = @('docs/shared.md') }
@@ -199,15 +199,15 @@ try {
     $runtime = Join-Path $root 'conflict'
     $state = Join-Path $runtime 'parallel-campaign-state.json'
     $campaign.campaignId = [guid]::NewGuid().ToString()
-    $campaign.workers = @((New-SeriesWorker 'short' 1),(New-SeriesWorker 'long' 1))
+    $campaign.workers = @((Get-SeriesWorkerFixture 'short' 1),(Get-SeriesWorkerFixture 'long' 1))
     foreach ($worker in $campaign.workers) {
         $worker.branch += '-conflict'
         $worker.series[0].documentationWrites = @('shared.md')
     }
-    $profile = Get-Content -LiteralPath $config -Raw | ConvertFrom-Json -AsHashtable
-    $profile.profiles.local.arguments += '-WriteShared'
+    $runnerConfiguration = Get-Content -LiteralPath $config -Raw | ConvertFrom-Json -AsHashtable
+    $runnerConfiguration.profiles.local.arguments += '-WriteShared'
     Write-SeriesJson $manifest $campaign
-    Write-SeriesJson $config $profile
+    Write-SeriesJson $config $runnerConfiguration
     Invoke-SeriesAction Validate
     Invoke-SeriesAction Start -Reject
     $conflict = Read-SeriesState
