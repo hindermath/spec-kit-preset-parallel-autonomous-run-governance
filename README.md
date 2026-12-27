@@ -6,11 +6,11 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 
 [Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
 
-<!-- current-package: 0.3.1 -->
+<!-- current-package: 0.3.2 -->
 
-Paketkennung: **v0.3.1**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.3.2**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.2-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.3.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.3.2. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.8-validation.md).
 
@@ -34,7 +34,7 @@ guide. Behavior and authority boundaries remain unchanged.*
 
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
-Version `0.3.1` | Priority `80` | Spec Kit `>=0.8.3`
+Version `0.3.2` | Priority `80` | Spec Kit `>=0.8.3`
 
 Historical note: version 0.2.6 aligned its installation examples with
 Autonomous Run Governance 0.3.6. The historical documentation example uses
@@ -147,7 +147,7 @@ Fuer regulaere Kampagnen gilt:
 
    ```bash
    specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip --priority 70
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.1.zip --priority 80
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.2.zip --priority 80
    ```
 
 2. Beide Presets pruefen:
@@ -250,3 +250,37 @@ templates, and run coordinator action `Validate` before explicitly delegating
 ## License
 
 MIT
+
+## Optionale Feature-Prüfung / Optional feature gate
+
+Falls das vertrauenswürdige Projektprofil `security-scan-governance` aktiviert,
+vor der Implementierung `speckit.security-scan-status` aufrufen. Bei fehlendem
+Preset anhalten. Nach den Funktionstests jedes Features, auch bei
+`LocalImplementation`, den aktuellen Stand über `speckit.security-scan` erfassen.
+Den Befehl `speckit.security-scan-review` als Pflichtprüfung mit den Tokens
+`Test-FeatureEvidence` und `review` deklarieren. Nur ein aktuelles `Pass`
+erlaubt Abschluss und abhängige Übergabe. Ergebnis außerhalb des Prüfumfangs
+unveränderlich ablegen und über `handoffPath` und `handoffSha256` referenzieren.
+Vor Fortsetzung Vorgänger, Prüfsumme, Gültigkeit und Ausgangsstand prüfen.
+Bei Änderungen und vor dem Merge den gemeinsamen PR-Stand neu bewerten.
+Kein Admin-Bypass für technische Befunde. Ohne aktiviertes Profil bleiben
+bestehende Regeln unverändert.
+Bei ausstehenden Nachweisen nur abhängige Worker pausieren. Unabhängige
+Serien dürfen fortfahren. Übergreifende Integritäts- und Sicherheitsstopps
+bleiben verbindlich. Im Worker-Beleg die Prüfsumme mitführen und bei
+Konsolidierung das Gesamtergebnis erneut prüfen.
+
+When the trusted project profile enables `security-scan-governance`, run
+`speckit.security-scan-status` before implementation. Stop if the preset is
+missing. After functional tests for every feature, including
+`LocalImplementation`, request the current subject via `speckit.security-scan`.
+Declare `speckit.security-scan-review` as a required gate with command tokens
+`Test-FeatureEvidence` and `review`. Only a current `Pass` permits completion
+and dependent handoff. Store the immutable review outside the subject and
+reference it through `handoffPath` and `handoffSha256`. On resume check
+predecessor, digest, expiry and starting state. Reassess the combined PR
+head after changes and before merge. No admin bypass for technical findings.
+Existing rules remain unchanged without this profile.
+Pause descendants for pending receipts. Independent series may continue.
+Campaign-wide integrity and security stops still apply. Carry the digest
+in worker evidence and check the combined result at consolidation.

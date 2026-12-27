@@ -22,7 +22,7 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 
 ```bash
 specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip --priority 70
-specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.1.zip --priority 80
+specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.2.zip --priority 80
 ```
 
 ```bash
