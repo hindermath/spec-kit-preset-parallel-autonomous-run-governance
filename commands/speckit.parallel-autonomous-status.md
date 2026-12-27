@@ -42,3 +42,7 @@ For `workers[].series` keep the declared order in the assigned worktree.
 Verify input, attempt, result and unchanged handoffs per step. Stop pauses
 before another start. Resume retains past attempts. Technical completion
 grants no commit or publication authority.
+
+DE: `documentationReview` und die Prüfsumme je Feature prüfen. Bei Drift keinen Abschluss melden.
+
+EN: Check `documentationReview` and each feature digest. Do not report completion on drift.

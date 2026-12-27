@@ -81,3 +81,21 @@ Existing rules remain unchanged without this profile.
 Pause descendants for pending receipts. Independent series may continue.
 Campaign-wide integrity and security stops still apply. Carry the digest
 in worker evidence and check the combined result at consolidation.
+
+## Dokumentationsprüfung / Documentation review
+
+DE: Vor dem Start je Worker oder Serienschritt `documentationWrites` angeben.
+Gleiche Pfade nacheinander bearbeiten. Je Feature `documentation-impact.json`
+bei der Planung und am fertigen Diff prüfen. Entscheidung, betroffene und
+geprüfte Dokumente, Tests und offene Aufgaben festhalten. Ergebnis 1.2 über
+`documentationImpactSha256` binden. Bei Resume gültige Versuche erhalten.
+Vor Übergabe und Konsolidierung gemeinsame Dateien und Verweise erneut prüfen.
+Bei fehlenden, widersprüchlichen oder veralteten Belegen anhalten.
+
+EN: Declare `documentationWrites` per worker or series step before launch.
+Serialize overlapping paths. Review each feature's `documentation-impact.json`
+during planning and against the final diff. Record the decision, changed and
+reviewed documents, checks and follow-ups. Bind result 1.2 using
+`documentationImpactSha256`. Preserve valid attempts on resume. Recheck
+shared files and references before handoff and consolidation. Stop on
+missing, contradictory or stale evidence.

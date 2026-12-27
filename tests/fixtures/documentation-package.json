@@ -1,6 +1,6 @@
 {
   "id": "parallel-autonomous-run-governance",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "priority": 80,
   "readers": [
     "docs/user-guide.md",

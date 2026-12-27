@@ -34,6 +34,7 @@ function New-SeriesWorker($Id,$Length) {
     $items = @(foreach ($n in 1..$Length) {
         @{
             runId = [guid]::NewGuid().ToString()
+            documentationWrites = @()
             featureInput = "volume-$n.md"
             normalizedSha256 = (Get-FileHash (Join-Path $repo "volume-$n.md")).Hash.ToLowerInvariant()
             handoffPath = "volume-$n.txt"
@@ -61,16 +62,17 @@ try {
     Invoke-SeriesGit @('config','core.autocrlf','false')
     foreach ($n in 1..3) { [IO.File]::WriteAllText((Join-Path $repo "volume-$n.md"), "$n") }
     $preset = Join-Path $repo '.specify/presets/autonomous-run-governance'
-    foreach ($file in @('commands/speckit.autonomous.md','scripts/validate-autonomous-run-state.ps1','scripts/validate-autonomous-run-state.sh')) {
+    foreach ($file in @('commands/speckit.autonomous.md','scripts/validate-autonomous-run-state.ps1','scripts/autonomous-evidence-core.py','scripts/documentation_impact.py','scripts/validate-autonomous-run-state.sh')) {
         $path = Join-Path $preset $file
         [void](New-Item -ItemType Directory -Path (Split-Path $path) -Force)
         'Fixture' | Set-Content $path
     }
     $presetFile = Join-Path $preset 'preset.yml'
-    'preset:', '  version: "0.2.2"', '  file: "commands/speckit.autonomous.md"' | Set-Content $presetFile
+    'preset:', '  version: "0.6.0"', '  file: "commands/speckit.autonomous.md"' | Set-Content $presetFile
     Write-SeriesJson (Join-Path $repo '.specify/presets/.registry') @{presets=@{'autonomous-run-governance'=@{
-        version='0.2.2'; enabled=$true; manifest_hash="sha256:$((Get-FileHash $presetFile).Hash.ToLowerInvariant())"
+        version='0.6.0'; enabled=$true; manifest_hash="sha256:$((Get-FileHash $presetFile).Hash.ToLowerInvariant())"
     }}}
+    [IO.File]::WriteAllText((Join-Path $repo 'README.md'),'Test')
     Invoke-SeriesGit @('add','.')
     Invoke-SeriesGit @('commit','-m','test: bind inputs')
     $campaign = @{
@@ -79,6 +81,8 @@ try {
         intakeReview=@{required=$false}; workers=@((New-SeriesWorker 'short' 2),(New-SeriesWorker 'long' 3))
         consolidation=@{mergeOrder=@('short','long'); humanSelectionRequired=$false; allReadyBarrier=$true}
     }
+    foreach ($worker in $campaign.workers) { $worker.series[1].documentationWrites = @('docs/shared.md') }
+    $campaign.workers[1].series[1].resourceKey = 'other'
     Write-SeriesJson $manifest $campaign
     Write-SeriesJson $config @{schemaVersion='1.1';profiles=@{local=@{
         agentFamily='Fixture'; executable='pwsh'; model=$null; reasoningEffort=$null
@@ -86,6 +90,11 @@ try {
             '-RunId','{runId}','-AttemptId','{attemptId}','-Worktree','{worktree}','-ResultFile','{resultFile}',
             '-SeriesInput','{featureInput}','-Mode','Completed','-DelayMilliseconds','900')
     }}}
+    $campaign.workers[0].series[0].documentationWrites = @('../escape.md')
+    Write-SeriesJson $manifest $campaign
+    Invoke-SeriesAction Validate -Reject
+    $campaign.workers[0].series[0].documentationWrites = @()
+    Write-SeriesJson $manifest $campaign
     Invoke-SeriesAction Validate
     if (-not $IsWindows) {
         $shim = Join-Path $PSScriptRoot '../scripts/orchestrate-parallel-autonomous-runs.sh'
@@ -102,9 +111,20 @@ try {
         Assert-Series ((& git -C $w.worktree rev-parse HEAD) -eq (& git -C $repo rev-parse HEAD)) 'Feature commit'
         foreach ($step in $w.series) {
             Assert-Series ($step.status -eq 'Completed' -and $step.attempts.Count -eq 1) 'Missing step evidence'
+            Assert-Series ($step.attempts[0].documentationImpact.sha256 -cmatch '^[0-9a-f]{64}$') 'Missing per-feature proof'
             Assert-Series ($step.handoffSha256 -ceq (Get-FileHash (Join-Path $w.worktree $step.handoffPath)).Hash.ToLowerInvariant()) 'Bad handoff'
         }
     }
+    Assert-Series ($data.documentationReview.features.Count -eq 5) 'Incomplete campaign review'
+    $shared = Join-Path $repo 'README.md'
+    [IO.File]::AppendAllText($shared,'drift')
+    Invoke-SeriesAction Consolidate -Reject
+    [IO.File]::WriteAllText($shared,'Test')
+    Invoke-SeriesAction Consolidate
+    $oldRecord = Join-Path $data.workers[0].worktree $data.workers[0].series[0].attempts[0].documentationImpact.path
+    [IO.File]::AppendAllText($oldRecord,' ')
+    Invoke-SeriesAction Status -Reject
+    Invoke-SeriesAction Consolidate -Reject
     Write-Output 'PASS: independent local series'
     # Pause an actual second campaign while both first steps run.
     foreach ($worker in $campaign.workers) { $worker.branch += '-retry' }
@@ -175,6 +195,26 @@ try {
     Write-SeriesJson $manifest $campaign
     Invoke-SeriesAction Validate -Reject
     Write-Output 'PASS: pause, lock, input chain, shared resource, stale results and isolated retry'
+    # Two individually valid writers deliver different texts to the same reader path.
+    $runtime = Join-Path $root 'conflict'
+    $state = Join-Path $runtime 'parallel-campaign-state.json'
+    $campaign.campaignId = [guid]::NewGuid().ToString()
+    $campaign.workers = @((New-SeriesWorker 'short' 1),(New-SeriesWorker 'long' 1))
+    foreach ($worker in $campaign.workers) {
+        $worker.branch += '-conflict'
+        $worker.series[0].documentationWrites = @('shared.md')
+    }
+    $profile = Get-Content -LiteralPath $config -Raw | ConvertFrom-Json -AsHashtable
+    $profile.profiles.local.arguments += '-WriteShared'
+    Write-SeriesJson $manifest $campaign
+    Write-SeriesJson $config $profile
+    Invoke-SeriesAction Validate
+    Invoke-SeriesAction Start -Reject
+    $conflict = Read-SeriesState
+    Assert-Series ($conflict.status -eq 'Failed' -and $conflict.documentationReview.status -eq 'Failed' -and
+        $conflict.maximumObservedConcurrency -eq 1 -and $conflict.events[-1].summary -match 'conflicting reviews') 'Shared document conflict was ignored'
+    Invoke-SeriesAction Consolidate -Reject
+    Write-Output 'PASS: conflicting shared document versions block consolidation'
 } finally {
     if (Test-Path -LiteralPath $root) { Remove-Item -LiteralPath $root -Recurse -Force }
 }

@@ -1,11 +1,15 @@
 # Eine Serie pro Worker / One series per worker
 
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
 ## Deutsch
 
 Ein Worker bearbeitet Aufträge in einem zugeordneten Git-Arbeitsordner
 (Worktree). Eine Serie hält diesen Ordner über mehrere Schritte hinweg.
 Die unveränderte Standardvorlage startet wie bisher nur ein Feature je Worker.
-Für eine Serie mit Koordinator ab 0.3.0 verwende Schema 1.2,
+Für eine Serie mit Koordinator ab 0.4.0 verwende Schema 1.2,
 `LocalImplementation` und das aktive Autonomous-Preset. Ältere
 Koordinatoren ignorieren zusätzliche Felder. Prüfe deshalb die installierte
 Version vor dem Start. Intake Sequencing ist optional.
@@ -28,7 +32,7 @@ Version vor dem Start. Intake Sequencing ist optional.
 4. Gleicher `resourceKey` sperrt parallele Nutzung derselben Ressource
    innerhalb der Kampagne. Unabhängige Worker laufen bis `maxConcurrency`
    (eins bis drei). Der Runner erhält den konkreten Eingabepfad als
-   `{featureInput}` und im Prompt. Er muss das explizite Ergebnis 1.1 mit
+   `{featureInput}` und im Prompt. Er muss das explizite Ergebnis 1.2 mit
    aktuellem Versuch und eigenem Autonomous-Zustand liefern. Keine Commits,
    kein Wechsel des Arbeitsordners, kein Push.
 5. Mit Validate die Angaben prüfen. Erst nach Freigabe Start ausführen.
@@ -50,6 +54,7 @@ Version vor dem Start. Intake Sequencing ist optional.
     {
       "runId": "00000000-0000-0000-0000-000000000001",
       "featureInput": "path/to/intake.md",
+      "documentationWrites": [],
       "normalizedSha256": "REPLACE_WITH_FIRST_NORMALIZED_SHA256",
       "handoffPath": "handoffs/first.txt",
       "handoffFiles": ["handoffs/source.txt"]
@@ -57,6 +62,7 @@ Version vor dem Start. Intake Sequencing ist optional.
     {
       "runId": "00000000-0000-0000-0000-000000000002",
       "featureInput": "path/to/second.md",
+      "documentationWrites": [],
       "normalizedSha256": "REPLACE_WITH_SECOND_NORMALIZED_SHA256",
       "handoffPath": "handoffs/second.txt",
       "resourceKey": "shared-device"
@@ -69,7 +75,7 @@ Version vor dem Start. Intake Sequencing ist optional.
 
 A worker processes requests in its own Git working directory (worktree).
 A series keeps this directory across ordered steps. The default template
-still runs one feature per worker. Use coordinator 0.3.0 or later, schema
+still runs one feature per worker. Use coordinator 0.4.0 or later, schema
 1.2, LocalImplementation and the enabled Autonomous preset. Older
 coordinators ignore additional fields, so check the installed version first.
 Intake Sequencing is optional.
@@ -88,7 +94,7 @@ Intake Sequencing is optional.
 4. Equal resourceKey values serialize use of a resource within this campaign.
    Independent workers run up to maxConcurrency (one to three). The runner
    receives the actual input as {featureInput} and in its prompt. It must
-   return explicit result 1.1 with the current attempt and a unique Autonomous
+   return explicit result 1.2 with the current attempt and a unique Autonomous
    state. Do not commit, change worktrees or push.
 5. Validate before Start and wait for approval. Stop drains active steps.
    Status shows attempts per step. Resume checks the manifest, runner

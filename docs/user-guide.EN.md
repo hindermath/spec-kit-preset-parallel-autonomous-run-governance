@@ -1,10 +1,12 @@
 # User guide: parallel-autonomous-run-governance
 
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](documentation-impact.md).
+
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
 
-<!-- current-package: 0.3.2 -->
+<!-- current-package: 0.4.0 -->
 
-Package identity: **v0.3.2**. [Preparation and publication boundary](release-0.3.2-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+Package identity: **v0.4.0**. [Preparation and publication boundary](release-0.4.0-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
 
@@ -77,7 +79,7 @@ Roles describe tasks, not a model name or quality guarantee. Read the actual mod
 
 A model-free script check and an agent assessment are different activities. Model calls, including model-access preflights, can consume quota even when they are read-only. No probe or provider switch is authorized by this documentation. No new dynamic-routing implementation is included.
 
-Documentation target combination: Autonomous **0.4.6**, Parallel **0.2.8**. Parallel's runtime minimum remains Autonomous **>=0.2.2**. Current examples do not claim a new live campaign test.
+Parallel **0.4.0** requires Autonomous **>=0.6.0**. Current examples do not claim a new live campaign test.
 
 <a id="help"></a>
 

@@ -1,16 +1,20 @@
 # Parallel Autonomous Run Governance
 
+DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](docs/documentation-impact.md).
+
+EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](docs/documentation-impact.md).
+
 Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](docs/worker-series.md).
 
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](docs/worker-series.md).
 
 [Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
 
-<!-- current-package: 0.3.2 -->
+<!-- current-package: 0.4.0 -->
 
-Paketkennung: **v0.3.2**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.2-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.4.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.4.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.3.2. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.4.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.8-validation.md).
 
@@ -34,13 +38,13 @@ guide. Behavior and authority boundaries remain unchanged.*
 
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
-Version `0.3.2` | Priority `80` | Spec Kit `>=0.8.3`
+Version `0.4.0` | Priority `80` | Spec Kit `>=0.8.3`
 
 Historical note: version 0.2.6 aligned its installation examples with
 Autonomous Run Governance 0.3.6. The historical documentation example uses
 Autonomous 0.4.6 with Parallel 0.2.8, not a newly claimed live field test.
 Version 0.3.0 adds optional local series. Authority and model routing remain unchanged.
-Required worker preset: `autonomous-run-governance >=0.2.2`
+Required worker preset: `autonomous-run-governance >=0.6.0`
 
 Schema 1.2 optionally binds worker scheduling to a current campaign intake
 review. Older schemas and `required: false` retain the prior behavior.
@@ -134,7 +138,7 @@ performs declared consolidation and closeout.
 Fuer regulaere Kampagnen gilt:
 
 - Preset 7 ist in **jedem** Worker-Repository installiert und aktiviert.
-- Mindestversion ist `autonomous-run-governance >=0.2.2`.
+- Mindestversion ist `autonomous-run-governance >=0.6.0`.
 - Der Standardmanifestwert ist `requireAutonomousPreset: true`.
 - Fehlende, deaktivierte oder zu alte Installationen stoppen den Preflight,
   bevor ein Worker startet.
@@ -146,8 +150,8 @@ Fuer regulaere Kampagnen gilt:
 1. Nach Freigabe des Archivs Preset 7, danach Preset 8 installieren.
 
    ```bash
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.4.12.zip --priority 70
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.2.zip --priority 80
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.6.0.zip --priority 70
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.0.zip --priority 80
    ```
 
 2. Beide Presets pruefen:
@@ -203,7 +207,7 @@ commit, push, merge, bypass, secret, or provider authority.
 For regular campaigns:
 
 - Preset 7 is installed and enabled in **every** worker repository.
-- The minimum is `autonomous-run-governance >=0.2.2`.
+- The minimum is `autonomous-run-governance >=0.6.0`.
 - The default manifest sets `requireAutonomousPreset: true`.
 - Missing, disabled, or outdated installations fail preflight before any
   worker starts.

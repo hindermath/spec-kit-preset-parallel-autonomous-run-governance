@@ -1,4 +1,4 @@
-.TH ORCHESTRATE-PARALLEL-AUTONOMOUS-RUNS 1 "2026-12-27" "v0.3.1"
+.TH ORCHESTRATE-PARALLEL-AUTONOMOUS-RUNS 1 "2026-12-27" "v0.4.0"
 .SH NAME
 orchestrate-parallel-autonomous-runs \- validate and coordinate isolated autonomous Spec Kit campaigns
 .SH SYNOPSIS
@@ -28,6 +28,12 @@ Resume prueft den gebundenen Worktree und abgeschlossene Schritte erneut.
 Schema 1.2 supports optional worker series in LocalImplementation.
 Set runId, featureInput, normalizedSha256 and handoffPath per step.
 Resume rechecks the assigned worktree and completed steps.
+.SH DOKUMENTATION / DOCUMENTATION
+Pro Worker oder Schritt documentationWrites angeben. Ergebnisschema 1.2
+bindet documentation-impact.json mit documentationImpactSha256.
+.PP
+Declare documentationWrites per worker or step. Result schema 1.2 binds
+documentation-impact.json using documentationImpactSha256.
 .SH STATUS
 Status supports machine-readable JSON and accessible text with
 -OutputFormat Json or -OutputFormat Text.
