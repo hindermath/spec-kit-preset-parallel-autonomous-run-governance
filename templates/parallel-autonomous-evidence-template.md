@@ -87,3 +87,21 @@ executions count as `parallel`. A third feature that only started remains
 `started` with mode `unknown` and does not count towards executions. Preserve
 identity across worker changes. Verify originals before cleanup. This template
 does not start measurement.
+
+## Dokumentationsprüfung / Documentation review
+
+DE: Vor dem Start je Worker oder Serienschritt `documentationWrites` angeben.
+Gleiche Pfade nacheinander bearbeiten. Je Feature `documentation-impact.json`
+bei der Planung und am fertigen Diff prüfen. Entscheidung, betroffene und
+geprüfte Dokumente, Tests und offene Aufgaben festhalten. Ergebnis 1.2 über
+`documentationImpactSha256` binden. Bei Resume gültige Versuche erhalten.
+Vor Übergabe und Konsolidierung gemeinsame Dateien und Verweise erneut prüfen.
+Bei fehlenden, widersprüchlichen oder veralteten Belegen anhalten.
+
+EN: Declare `documentationWrites` per worker or series step before launch.
+Serialize overlapping paths. Review each feature's `documentation-impact.json`
+during planning and against the final diff. Record the decision, changed and
+reviewed documents, checks and follow-ups. Bind result 1.2 using
+`documentationImpactSha256`. Preserve valid attempts on resume. Recheck
+shared files and references before handoff and consolidation. Stop on
+missing, contradictory or stale evidence.

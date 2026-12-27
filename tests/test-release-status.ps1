@@ -35,7 +35,10 @@ function Test-ReleasePreparation {
             $Value.sourceCommit -cmatch '^[a-f0-9]{40}$' -and
             $Value.externalPublicationEvidence -ceq
                 "https://github.com/hindermath/spec-kit-preset-$Id/releases/tag/v$PackageVersion" -and
-            $Value.runtimeChanged -is [bool] -and $Value.runtimeChanged -eq ($MetadataCorrection -or $PackageVersion -cin @('0.3.0','0.3.2')) -and
+            $Value.runtimeChanged -is [bool] -and $Value.runtimeChanged -eq ($MetadataCorrection -or $PackageVersion -cin @('0.3.0','0.3.2','0.4.0')) -and
+            ($PackageVersion -cne '0.4.0' -or ($Value.changeKind -ceq 'MandatoryDocumentationImpact' -and
+                $Value.previousReleaseVersion -ceq '0.3.2' -and $Value.runtimeChangeApproved -is [bool] -and
+                $Value.runtimeChangeApproved -and -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))) -and
             ($PackageVersion -cne '0.3.2' -or ($Value.changeKind -ceq 'OptionalFeatureEvidence' -and
                 $Value.runtimeChangeApproved -is [bool] -and $Value.runtimeChangeApproved -and
                 -not [string]::IsNullOrWhiteSpace($Value.authorizationReference))) -and
@@ -116,7 +119,7 @@ Assert-ReleaseStatus ($fixture.version -ceq $packageVersion -and [version]$versi
 $preparation = Get-Content (Join-Path $root "docs/release-$packageVersion-preparation.json") -Raw | ConvertFrom-Json
 Assert-ReleaseStatus ($preparation.presetId -ceq $id -and $preparation.packageVersion -ceq $packageVersion -and
     $preparation.historicalPublicationVersion -ceq $version -and $preparation.candidate_status -ceq 'Prepared' -and
-    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq ($expectedMetadataCorrection -or $packageVersion -cin @('0.3.0','0.3.2')) -and
+    $preparation.release_status -ceq 'NotEstablishedAtPreparation' -and $preparation.runtimeChanged -eq ($expectedMetadataCorrection -or $packageVersion -cin @('0.3.0','0.3.2','0.4.0')) -and
     -not $preparation.generatorSchemaChanged) 'preparation is separate from actual publication'
 Assert-ReleaseStatus (Test-ReleasePreparation $preparation $id $packageVersion $version $expectedMetadataCorrection) 'strict preparation binding'
 foreach ($mutate in @(

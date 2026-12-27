@@ -9,7 +9,7 @@ $ARGUMENTS
 ```
 
 Require an accepted campaign manifest, local runner-profile binding, explicit
-delivery authority, and `autonomous-run-governance >= 0.2.2` in every worker
+delivery authority, and `autonomous-run-governance >= 0.6.0` in every worker
 repository.
 
 Resolve the shared project learner and accessibility policy before scheduling.
@@ -37,8 +37,8 @@ or incomplete result schedules zero workers.
    resetting normal checkouts.
 4. Start no more than `maxConcurrency` workers. Execute runner arguments
    directly without shell evaluation.
-5. Preserve each worker's autonomous state as authoritative. Record only its
-   path and hash in campaign state.
+5. Preserve each worker's autonomous state as authoritative. Bind its path,
+   hash and documentation evidence in campaign state.
 6. Continue unrelated workers after ordinary failure. Block pipeline
    descendants. Stop new scheduling on integrity, security, permission, or
    evidence failure.
@@ -112,3 +112,21 @@ Existing rules remain unchanged without this profile.
 Pause descendants for pending receipts. Independent series may continue.
 Campaign-wide integrity and security stops still apply. Carry the digest
 in worker evidence and check the combined result at consolidation.
+
+## Dokumentationsprüfung / Documentation review
+
+DE: Vor dem Start je Worker oder Serienschritt `documentationWrites` angeben.
+Gleiche Pfade nacheinander bearbeiten. Je Feature `documentation-impact.json`
+bei der Planung und am fertigen Diff prüfen. Entscheidung, betroffene und
+geprüfte Dokumente, Tests und offene Aufgaben festhalten. Ergebnis 1.2 über
+`documentationImpactSha256` binden. Bei Resume gültige Versuche erhalten.
+Vor Übergabe und Konsolidierung gemeinsame Dateien und Verweise erneut prüfen.
+Bei fehlenden, widersprüchlichen oder veralteten Belegen anhalten.
+
+EN: Declare `documentationWrites` per worker or series step before launch.
+Serialize overlapping paths. Review each feature's `documentation-impact.json`
+during planning and against the final diff. Record the decision, changed and
+reviewed documents, checks and follow-ups. Bind result 1.2 using
+`documentationImpactSha256`. Preserve valid attempts on resume. Recheck
+shared files and references before handoff and consolidation. Stop on
+missing, contradictory or stale evidence.
