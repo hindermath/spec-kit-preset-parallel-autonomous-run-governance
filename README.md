@@ -4,6 +4,8 @@ Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner 
 
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](docs/worker-series.md).
 
+[Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
+
 <!-- current-package: 0.3.0 -->
 
 Paketkennung: **v0.3.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.

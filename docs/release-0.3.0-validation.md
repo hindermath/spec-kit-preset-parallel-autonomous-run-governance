@@ -29,3 +29,11 @@ second request with uncommitted input. The test above uses real temporary
 Git worktrees with a synthetic runner. It exercises independent series,
 a shared resource, stop, resume, an unsuccessful attempt, missing handoffs
 and changed results.
+
+DE: Die [Nachweisvorlage](../templates/parallel-autonomous-evidence-template.md) erklärt
+die optionale Zählung je Feature. Diese Ergänzung ändert weder Befehle
+noch Datenformate und aktiviert keine Datenerfassung.
+
+EN: The [evidence template](../templates/parallel-autonomous-evidence-template.md) describes
+optional per-feature counts. This addition leaves commands and data formats
+unchanged and does not enable data collection.
