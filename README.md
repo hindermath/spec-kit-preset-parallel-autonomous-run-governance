@@ -10,11 +10,11 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 
 [Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
 
-<!-- current-package: 0.4.0 -->
+<!-- current-package: 0.4.1 -->
 
-Paketkennung: **v0.4.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.4.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.4.1**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.4.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.4.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.4.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.8-validation.md).
 
@@ -38,7 +38,7 @@ guide. Behavior and authority boundaries remain unchanged.*
 
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
-Version `0.4.0` | Priority `80` | Spec Kit `>=0.8.3`
+Version `0.4.1` | Priority `80` | Spec Kit `>=0.8.3`
 
 Historical note: version 0.2.6 aligned its installation examples with
 Autonomous Run Governance 0.3.6. The historical documentation example uses
@@ -151,7 +151,7 @@ Fuer regulaere Kampagnen gilt:
 
    ```bash
    specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.6.0.zip --priority 70
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.0.zip --priority 80
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.1.zip --priority 80
    ```
 
 2. Beide Presets pruefen:
