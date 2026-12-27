@@ -2,9 +2,9 @@
 
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
 
-<!-- current-package: 0.3.1 -->
+<!-- current-package: 0.3.2 -->
 
-Package identity: **v0.3.1**. [Preparation and publication boundary](release-0.3.1-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+Package identity: **v0.3.2**. [Preparation and publication boundary](release-0.3.2-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
 
@@ -107,3 +107,20 @@ These names identify available starters; they are not an instruction to create e
 - [Manifest and prerequisites](../preset.yml)
 - [Stable command-role contract](../model-routing.json)
 - [Documentation scope, review and test limits](documentation-closeout.md)
+
+## Optional feature gate
+
+When the trusted project profile enables `security-scan-governance`, run
+`speckit.security-scan-status` before implementation. Stop if the preset is
+missing. After functional tests for every feature, including
+`LocalImplementation`, request the current subject via `speckit.security-scan`.
+Declare `speckit.security-scan-review` as a required gate with command tokens
+`Test-FeatureEvidence` and `review`. Only a current `Pass` permits completion
+and dependent handoff. Store the immutable review outside the subject and
+reference it through `handoffPath` and `handoffSha256`. On resume check
+predecessor, digest, expiry and starting state. Reassess the combined PR
+head after changes and before merge. No admin bypass for technical findings.
+Existing rules remain unchanged without this profile.
+Pause descendants for pending receipts. Independent series may continue.
+Campaign-wide integrity and security stops still apply. Carry the digest
+in worker evidence and check the combined result at consolidation.

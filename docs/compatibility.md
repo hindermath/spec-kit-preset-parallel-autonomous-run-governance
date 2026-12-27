@@ -4,7 +4,7 @@ Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner 
 
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
 
-<!-- current-package: 0.3.1 -->
+<!-- current-package: 0.3.2 -->
 
 DE: Dokumentations-Zielpaar: Autonomous 0.4.7 und Parallel 0.2.9; Mindestversionen und historische Feldtests unten bleiben unverändert. Die neue Paketvorbereitung steht im versionsgebundenen Nachweis.
 

@@ -2,11 +2,11 @@
 
 Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
 
-<!-- current-package: 0.3.1 -->
+<!-- current-package: 0.3.2 -->
 
-Paketkennung: **v0.3.1**. [Vorbereitung und Veröffentlichungsgrenze](release-0.3.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.3.2**. [Vorbereitung und Veröffentlichungsgrenze](release-0.3.2-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.3.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.3.2. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
 
@@ -109,3 +109,22 @@ Diese Namen bezeichnen verfügbare Starter; sie sind kein Auftrag, jede Datei an
 - [Manifest und Voraussetzungen](../preset.yml)
 - [Stabiler Command-Rollenvertrag](../model-routing.json)
 - [Dokumentationsumfang, Sichtung und Prüfgrenzen](documentation-closeout.md)
+
+## Optionale Feature-Prüfung
+
+Falls das vertrauenswürdige Projektprofil `security-scan-governance` aktiviert,
+vor der Implementierung `speckit.security-scan-status` aufrufen. Bei fehlendem
+Preset anhalten. Nach den Funktionstests jedes Features, auch bei
+`LocalImplementation`, den aktuellen Stand über `speckit.security-scan` erfassen.
+Den Befehl `speckit.security-scan-review` als Pflichtprüfung mit den Tokens
+`Test-FeatureEvidence` und `review` deklarieren. Nur ein aktuelles `Pass`
+erlaubt Abschluss und abhängige Übergabe. Ergebnis außerhalb des Prüfumfangs
+unveränderlich ablegen und über `handoffPath` und `handoffSha256` referenzieren.
+Vor Fortsetzung Vorgänger, Prüfsumme, Gültigkeit und Ausgangsstand prüfen.
+Bei Änderungen und vor dem Merge den gemeinsamen PR-Stand neu bewerten.
+Kein Admin-Bypass für technische Befunde. Ohne aktiviertes Profil bleiben
+bestehende Regeln unverändert.
+Bei ausstehenden Nachweisen nur abhängige Worker pausieren. Unabhängige
+Serien dürfen fortfahren. Übergreifende Integritäts- und Sicherheitsstopps
+bleiben verbindlich. Im Worker-Beleg die Prüfsumme mitführen und bei
+Konsolidierung das Gesamtergebnis erneut prüfen.
