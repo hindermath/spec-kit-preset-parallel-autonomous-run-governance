@@ -113,11 +113,12 @@ try {
     $runtime = Join-Path $root 'resume'
     $state = Join-Path $runtime 'parallel-campaign-state.json'
     Write-SeriesJson $manifest $campaign
+    # DE: Der Hintergrundjob erfasst die vier Pfade beim Start.
+    # EN: Capture the four path values when the background job starts.
     $job = Start-Job -ScriptBlock {
-        param($scriptPath,$m,$c,$r)
-        & pwsh -NoProfile -File $scriptPath -Action Start -Manifest $m -RunnerConfig $c -RuntimeRoot $r
+        & pwsh -NoProfile -File $using:coordinator -Action Start -Manifest $using:manifest -RunnerConfig $using:config -RuntimeRoot $using:runtime
         if ($LASTEXITCODE) { throw 'Background coordinator failed' }
-    } -ArgumentList $coordinator,$manifest,$config,$runtime
+    }
     try {
         $limit = [DateTime]::UtcNow.AddSeconds(35)
         do {
