@@ -1,88 +1,95 @@
 {
   "schemaVersion": "1.2",
-  "feature": "parallel-autonomous-run",
+  "feature": "preset-learner-documentation",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "preserve the PowerShell profile variable in the series test",
+      "scope": "Align preset entry points, German and English guides and practical examples",
       "decision": "UpdateRequired",
-      "rationale": "Public workflow and examples must describe the corrected test package and install version.",
+      "rationale": "Learners need the same starting conditions, instructions and limits across languages and projects.",
       "documents": [
+        "README.EN.md",
         "README.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
         "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.4.1-validation.md",
         "docs/user-guide.EN.md",
         "docs/user-guide.md"
       ],
       "owner": "Maintainer",
       "audiences": [
-        "Maintainers",
-        "Contributors",
-        "Agents"
+        "Apprentices",
+        "Trainers",
+        "Contributors"
       ],
       "readerPaths": [
-        "README.md -> docs/release-0.4.1-validation.md"
+        "README.md -> docs/user-guide.md",
+        "README.EN.md -> docs/user-guide.EN.md"
       ],
-      "canonicalSource": "docs/release-0.4.1-validation.md",
-      "navigationImpact": "Updated the introduction and linked review instructions",
+      "canonicalSource": "README.md",
+      "navigationImpact": "Linked the two introductions, guides and technical reference",
       "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first and English second in one file.",
+      "languageStrategy": "German first with linked English README and user guide.",
       "languagePartners": [
+        "README.EN.md",
         "docs/user-guide.EN.md"
       ],
-      "platformAndExampleProof": "macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example.",
+      "platformAndExampleProof": "macOS: checked both guides against the package and roles. Ran the documentation checks and verified info and resolve in a disposable project with all sixteen local presets. Native Windows and Linux execution and assistive technology acceptance remain unverified locally.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
-      "evidence": "docs/release-0.4.1-validation.md",
-      "risk": "A stale reader path can give incorrect completion instructions.",
+      "evidence": "README.md",
+      "risk": "Outdated instructions can cause users to work in the wrong project or apply the wrong version.",
       "criticality": "Usage",
-      "reevaluationTrigger": "A public command or reader path changes.",
-      "planningReview": "Trace installation, commands, templates, bilingual guides, examples and the review workflow before implementation.",
-      "finalReview": "macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example.",
+      "reevaluationTrigger": "A command, version, learner requirement or supported platform changes.",
+      "planningReview": "Trace both languages from the README to setup, examples, troubleshooting and the declared commands.",
+      "finalReview": "macOS: checked both guides against the package and roles. Ran the documentation checks and verified info and resolve in a disposable project with all sixteen local presets.",
       "affectedDocuments": [
+        "README.EN.md",
         "README.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
         "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.4.1-validation.md",
         "docs/user-guide.EN.md",
         "docs/user-guide.md"
       ],
       "reviewedDocuments": [
+        "README.EN.md",
         "README.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
         "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.4.1-validation.md",
         "docs/user-guide.EN.md",
         "docs/user-guide.md"
       ],
       "validationResults": [
-        "PASS macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example."
+        "PASS macOS: checked both guides against the package and roles. Ran the documentation checks and verified info and resolve in a disposable project with all sixteen local presets."
       ],
-      "exampleVerification": "macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example.",
-      "languageParity": "Reviewed German and English guides and shared command templates"
+      "exampleVerification": "macOS: checked both guides against the package and roles. Ran the documentation checks and verified info and resolve in a disposable project with all sixteen local presets.",
+      "languageParity": "German and English cover the same audience and steps. Manual accessibility verification remains open.",
+      "exampleChecks": [
+        {
+          "document": "docs/user-guide.md",
+          "contains": [
+            "specify preset info parallel-autonomous-run-governance",
+            "specify preset resolve ",
+            "v0.4.1"
+          ],
+          "workingDirectory": ".",
+          "file": "preset.yml"
+        },
+        {
+          "document": "docs/user-guide.EN.md",
+          "contains": [
+            "specify preset info parallel-autonomous-run-governance",
+            "specify preset resolve ",
+            "v0.4.1"
+          ],
+          "workingDirectory": ".",
+          "file": "preset.yml"
+        }
+      ]
     }
   ],
   "changedPaths": [
+    "README.EN.md",
     "README.md",
-    "docs/compatibility.md",
-    "docs/documentation-closeout.md",
     "docs/getting-started.md",
-    "docs/man/orchestrate-parallel-autonomous-runs.1",
-    "docs/release-0.4.1-preparation.json",
-    "docs/release-0.4.1-validation.md",
     "docs/user-guide.EN.md",
-    "docs/user-guide.md",
-    "preset.yml",
-    "tests/fixtures/documentation-package.json",
-    "tests/fixtures/documentation-targets.json",
-    "tests/test-worker-series.ps1"
+    "docs/user-guide.md"
   ],
-  "changeSetSha256": "4db9b83c997c1d4724c447b0e5ee1331816cba7758097c5a2d661b664cdad882"
+  "changeSetSha256": "5efe9721e2bafc39a0cb260f3448b516dc22740b553413de282bbc0d6eb87138"
 }
