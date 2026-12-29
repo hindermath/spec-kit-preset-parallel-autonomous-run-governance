@@ -1,88 +1,72 @@
 {
+  "changedPaths": [
+    ".github/documentation_ci.py",
+    ".github/documentation_impact.py",
+    "commands/speckit.parallel-autonomous-resume.md",
+    "commands/speckit.parallel-autonomous.md",
+    "docs/documentation-impact.md",
+    "scripts/orchestrate-parallel-autonomous-runs.ps1",
+    "templates/parallel-autonomous-runbook-template.md",
+    "templates/parallel-campaign-template.json",
+    "tests/test-worker-series.ps1"
+  ],
+  "changeSetSha256": "783e7fe578d5aa62e952aefe84856cdb8557be7b8de65abcd2300fa2918cf5e8",
   "schemaVersion": "1.2",
-  "feature": "parallel-autonomous-run",
+  "feature": "field-review-parallel-autonomous-run",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "preserve the PowerShell profile variable in the series test",
+      "scope": "fix: validate cumulative documentation before worker handoff",
       "decision": "UpdateRequired",
-      "rationale": "Public workflow and examples must describe the corrected test package and install version.",
+      "rationale": "The procedure and its examples must match the new checks and handoff rules.",
       "documents": [
-        "README.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.4.1-validation.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md"
+        "commands/speckit.parallel-autonomous-resume.md",
+        "commands/speckit.parallel-autonomous.md",
+        "docs/documentation-impact.md",
+        "templates/parallel-autonomous-runbook-template.md"
       ],
       "owner": "Maintainer",
       "audiences": [
-        "Maintainers",
         "Contributors",
-        "Agents"
+        "Maintainers",
+        "Learners"
       ],
       "readerPaths": [
-        "README.md -> docs/release-0.4.1-validation.md"
+        "README.md",
+        "docs/documentation-impact.md"
       ],
-      "canonicalSource": "docs/release-0.4.1-validation.md",
-      "navigationImpact": "Updated the introduction and linked review instructions",
+      "canonicalSource": "docs/documentation-impact.md",
+      "navigationImpact": "Checked the entry points, local references and affected command paths.",
       "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first and English second in one file.",
-      "languagePartners": [
-        "docs/user-guide.EN.md"
-      ],
-      "platformAndExampleProof": "macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example.",
+      "languageStrategy": "German first, English second for shared instructions.",
+      "languagePartners": [],
+      "platformAndExampleProof": "Coordinator, series, dependency, conflict, stop and resume fixtures with matching Autonomous validator. Verified in isolated macOS test copies.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
-      "evidence": "docs/release-0.4.1-validation.md",
-      "risk": "A stale reader path can give incorrect completion instructions.",
+      "evidence": "docs/documentation-impact.md",
+      "risk": "An incomplete review can leave a stale handoff or missing instructions.",
       "criticality": "Usage",
-      "reevaluationTrigger": "A public command or reader path changes.",
-      "planningReview": "Trace installation, commands, templates, bilingual guides, examples and the review workflow before implementation.",
-      "finalReview": "macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example.",
-      "affectedDocuments": [
-        "README.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.4.1-validation.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md"
-      ],
+      "reevaluationTrigger": "Change to a validator, command, generator or reader entry point.",
+      "planningReview": "Traced command, template, agent and reader surfaces before editing.",
+      "finalReview": "Reviewed the cumulative Git diff, changed guidance and test evidence.",
+      "exampleVerification": "Coordinator, series, dependency, conflict, stop and resume fixtures with matching Autonomous validator. Verified in isolated macOS test copies.",
+      "languageParity": "Reviewed paired German and English requirements.",
       "reviewedDocuments": [
         "README.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.4.1-validation.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md"
+        "commands/speckit.parallel-autonomous-resume.md",
+        "commands/speckit.parallel-autonomous.md",
+        "docs/documentation-impact.md",
+        "templates/parallel-autonomous-runbook-template.md"
+      ],
+      "affectedDocuments": [
+        "commands/speckit.parallel-autonomous-resume.md",
+        "commands/speckit.parallel-autonomous.md",
+        "docs/documentation-impact.md",
+        "templates/parallel-autonomous-runbook-template.md"
       ],
       "validationResults": [
-        "PASS macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example."
-      ],
-      "exampleVerification": "macOS PowerShell 7: analyzer, synthetic worker series, documentation, release status and history. Checked the bilingual guides and install example.",
-      "languageParity": "Reviewed German and English guides and shared command templates"
+        "PASS Coordinator, series, dependency, conflict, stop and resume fixtures with matching Autonomous validator. Verified in isolated macOS test copies."
+      ]
     }
-  ],
-  "changedPaths": [
-    "README.md",
-    "docs/compatibility.md",
-    "docs/documentation-closeout.md",
-    "docs/getting-started.md",
-    "docs/man/orchestrate-parallel-autonomous-runs.1",
-    "docs/release-0.4.1-preparation.json",
-    "docs/release-0.4.1-validation.md",
-    "docs/user-guide.EN.md",
-    "docs/user-guide.md",
-    "preset.yml",
-    "tests/fixtures/documentation-package.json",
-    "tests/fixtures/documentation-targets.json",
-    "tests/test-worker-series.ps1"
-  ],
-  "changeSetSha256": "4db9b83c997c1d4724c447b0e5ee1331816cba7758097c5a2d661b664cdad882"
+  ]
 }
