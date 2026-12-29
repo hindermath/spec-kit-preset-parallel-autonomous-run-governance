@@ -249,15 +249,25 @@ function Invoke-PARGit {
         [switch] $AllowFailure
     )
 
-    $output = @(& git -C $Repository @Arguments 2>&1)
-    $code = $LASTEXITCODE
-    if ($code -ne 0 -and -not $AllowFailure) {
-        throw "git -C $Repository $($Arguments -join ' ') fehlgeschlagen: $(@($output) -join [Environment]::NewLine)"
-    }
-    return @{
-        ExitCode = $code
-        Output = @($output)
-    }
+    $info = [Diagnostics.ProcessStartInfo]::new('git')
+    $info.UseShellExecute = $false
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    foreach ($arg in (@('-C', $Repository) + $Arguments)) { $info.ArgumentList.Add($arg) }
+    $process = [Diagnostics.Process]::Start($info)
+    try {
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        $process.WaitForExit()
+        $outText = $stdout.GetAwaiter().GetResult()
+        $errText = $stderr.GetAwaiter().GetResult()
+        if ($process.ExitCode -ne 0 -and -not $AllowFailure) {
+            throw "git -C $Repository $($Arguments -join ' ') fehlgeschlagen: $errText $outText"
+        }
+        $lines = @()
+        if ($outText.Length) { $lines = @(($outText -replace '\r?\n\z','') -split '\r?\n') }
+        return @{ ExitCode = $process.ExitCode; Output = $lines; StandardError = $errText }
+    } finally { $process.Dispose() }
 }
 
 function Invoke-PARProfileCommand {
@@ -1627,6 +1637,9 @@ function Get-PARTrustedStateValidator {
     Assert-PARCondition ($validator.Count -eq 1) 'Vertrauenswuerdiger Autonomous-State-Validator fehlt neben dem Coordinator.'
     Assert-PARCondition (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $validator[0]) 'documentation_impact.py') -PathType Leaf) `
         'Dokumentationsprüfung fehlt / trusted documentation validator missing.'
+    $core = Join-Path (Split-Path -Parent $validator[0]) 'autonomous-evidence-core.py'
+    Assert-PARCondition ((Test-Path -LiteralPath $core -PathType Leaf) -and
+        [IO.File]::ReadAllText($core).Contains('documentation-links')) 'Matching Autonomous documentation-links export required.'
     return $validator[0]
 }
 
@@ -1643,6 +1656,12 @@ function Assert-PARDocumentationPlan {
                 $path -notmatch '[\\:*?\x00-\x1f]|(^|/)(\.\.?|\.git|)(/|$)|[. ](/|$)' -and
                 $paths.Add($path.Normalize())) "Unsicherer oder doppelter Dokumentpfad / invalid documentation path: $path"
         }
+        if ($step.ContainsKey('requiredDocumentationWrites')) {
+            Assert-PARCondition ($step.requiredDocumentationWrites -is [array]) 'Expected an independent path inventory.'
+            foreach ($required in $step.requiredDocumentationWrites) {
+                Assert-PARCondition ($step.documentationWrites -ccontains $required) "Ungeplanter Pflichtpfad / missing write: $required"
+            }
+        }
     }
 }
 
@@ -1652,41 +1671,8 @@ function Get-PARDocumentHash {
     return Get-PARSha256 (Resolve-PARHandoffPath $Root $Relative)
 }
 
-function Get-PARDocumentationReferences {
-    param($Worktree, $Entry)
-
-    # Bind local inline link targets as well as the documents reviewed by Autonomous.
-    # Anchors and remote references require separate checks.
-    $Entry.canonicalSource
-    $Entry.evidence
-    if ($Entry.decision -eq 'GeneratedUpdate') { $Entry.generatedSource.path }
-    if ($Entry.decision -eq 'FollowUp') {
-        Assert-PARCondition ([DateTime]::ParseExact($Entry.dueDate,'yyyy-MM-dd',[CultureInfo]::InvariantCulture) -ge
-            [DateTime]::UtcNow.Date) "Wiedervorlage überfällig / expired follow-up: $($Entry.changeId)"
-        if ($Entry.criticality -ne 'Normal') { $Entry.acceptedRiskEvidence }
-    }
-    foreach ($name in $Entry.reviewedDocuments) {
-        if ($name -notmatch '\.(md|markdown)$' -or -not (Test-Path -LiteralPath (Join-Path $Worktree $name))) { continue }
-        $file = Resolve-PARHandoffPath $Worktree $name
-        $text = [IO.File]::ReadAllText($file)
-        $text = $text -creplace '(?ms)^ {0,3}(\x60{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1\s*$', ''
-        $text = $text -creplace '\x60[^\x60\n]*\x60',''
-        foreach ($link in [regex]::Matches($text, '\]\(\s*<?([^<>\s)]+)')) {
-            $raw = ($link.Groups[1].Value -split '[#?]',2)[0]
-            if (-not $raw -or $raw -match '^/|^\w+:|/$') { continue }
-            $decoded = [Uri]::UnescapeDataString($raw)
-            Assert-PARCondition ($decoded -notmatch '[\\:\x00-\x1f]|^/') 'Ungültiges Verweisziel / invalid link target.'
-            $target = [IO.Path]::GetFullPath($decoded, [IO.Path]::GetDirectoryName($file))
-            $relative = [IO.Path]::GetRelativePath((Resolve-PARPhysicalPath $Worktree),$target).Replace('\','/')
-            if ($relative -eq '.') { continue }
-            $null = Resolve-PARHandoffPath $Worktree $relative
-            $relative
-        }
-    }
-}
-
 function Get-PARDocumentationImpact {
-    param($Worker, $Worktree, $Result, $State, $BaseHead)
+    param($Worker, $Worktree, $Result, $State, $BaseHead, [switch]$Historical)
     $relative = "$($State.featurePath)/documentation-impact.json"
     $path = Resolve-PARHandoffPath $Worktree $relative
     $hash = Get-PARSha256 $path
@@ -1695,10 +1681,19 @@ function Get-PARDocumentationImpact {
         $State.documentationImpact.sha256 -ceq $hash -and $Result.documentationImpactSha256 -ceq $hash) `
         "Dokumentationsnachweis fehlt oder weicht ab / documentation evidence mismatch: $relative"
     $record = Read-PARJson $path
-    $documents = @()
+    $validator = Get-PARTrustedStateValidator
+    $core = Join-Path (Split-Path -Parent $validator) 'autonomous-evidence-core.py'
+    $interpreter = if ($IsWindows) { 'python' } else { 'python3' }
+    $options = @()
+    if ($Historical) { $options += '--historical' }
+    $links = & $interpreter -B $core documentation-links --state (Join-Path $Worktree "$($State.featurePath)/autonomous-run-state.json") --base-commit $BaseHead @options 2>&1
+    Assert-PARCondition ($LASTEXITCODE -eq 0) "Trusted documentation link replay failed. $links"
+    $documents = @(foreach ($link in ($links | ConvertFrom-Json)) {
+        [ordered]@{ path = $link; sha256 = Get-PARDocumentHash $Worktree $link
+            changed = $record.changedPaths -ccontains $link; decision = $null }
+    })
     foreach ($entry in $record.entries) {
-        $references = @(Get-PARDocumentationReferences $Worktree $entry)
-        foreach ($name in @($entry.reviewedDocuments + $references | Sort-Object -CaseSensitive -Unique)) {
+        foreach ($name in $entry.reviewedDocuments) {
             $changed = $record.changedPaths -ccontains $name
             if ($changed -and $entry.reviewedDocuments -ccontains $name) {
                 Assert-PARCondition ($Worker.documentationWrites -ccontains $name) `
@@ -1708,7 +1703,7 @@ function Get-PARDocumentationImpact {
                 path = $name
                 sha256 = Get-PARDocumentHash $Worktree $name
                 changed = $changed
-                decision = if ($entry.reviewedDocuments -ccontains $name) { $entry.decision } else { $null }
+                decision = if ($entry.affectedDocuments -ccontains $name) { $entry.decision } else { $null }
             }
         }
     }
@@ -1722,6 +1717,44 @@ function Get-PARDocumentationImpact {
         decisions = @($record.entries | ForEach-Object { $_.decision })
         passedChecks = @($record.entries | ForEach-Object { $_.validationResults }).Count
         followUps = @($record.entries | Where-Object decision -eq 'FollowUp' | ForEach-Object { $_.changeId })
+    }
+}
+
+function Add-PARReviewDocument {
+    param($Common, $Repository, $Doc, $Id)
+    $name = $Doc.path
+    $key = "$repository/$name".Normalize()
+    if ($common.ContainsKey($key)) {
+        $other = $common[$key]
+        Assert-PARCondition ($other.sha256 -ceq $doc.sha256 -and
+            (-not ($other.changed -or $doc.changed) -or -not $other.decision -or -not $doc.decision -or $other.decision -ceq $doc.decision)) `
+            "Widersprüchliche Dokumentation / conflicting reviews: $id, $name"
+    }
+    if ($doc.decision -or -not $common.ContainsKey($key)) { $common[$key] = $doc }
+}
+
+function Assert-PARCandidateReview {
+    param($Campaign, $CampaignState, $Current, $ManifestDirectory)
+    $common = @{}
+    foreach ($worker in $Campaign.workers) {
+        $id = $worker.workerId
+        if ($Campaign.topology -eq 'AlternativeSolutions' -and $id -ne $Current.workerId) { continue }
+        $ws = Get-PARWorkerState $CampaignState $id
+        $repository = Resolve-PARPhysicalPath (Resolve-PARRepository $worker.repository $ManifestDirectory)
+        if ($worker.ContainsKey('series')) {
+            foreach ($step in $ws.series) {
+                if ($step.status -ne 'Completed') { continue }
+                foreach ($doc in $step.attempts[-1].documentationImpact.documents) {
+                    Add-PARReviewDocument $common $repository $doc $id
+                }
+            }
+        }
+        if ($id -eq $Current.workerId -or
+            (-not $worker.ContainsKey('series') -and $ws.status -in @('Completed','ReadyForMerge','Merged'))) {
+            foreach ($doc in $ws.documentationImpact.documents) {
+                Add-PARReviewDocument $common $repository $doc $id
+            }
+        }
     }
 }
 
@@ -1754,14 +1787,7 @@ function Confirm-PARDocumentationReview {
             }
             foreach ($doc in $impact.documents) {
                 $name = $doc.path
-                $key = "$repository/$name".Normalize()
-                if ($common.ContainsKey($key)) {
-                    $other = $common[$key]
-                    Assert-PARCondition ($other.sha256 -ceq $doc.sha256 -and
-                        (-not ($other.changed -or $doc.changed) -or -not $other.decision -or -not $doc.decision -or $other.decision -ceq $doc.decision)) `
-                        "Widersprüchliche Dokumentation / conflicting reviews: $id, $name"
-                }
-                if ($doc.decision -or -not $common.ContainsKey($key)) { $common[$key] = $doc }
+                Add-PARReviewDocument $common $repository $doc $id
                 if ($Synchronized) {
                     Assert-PARCondition ((Get-PARDocumentHash $repository $name) -ceq $doc.sha256) `
                         "Gemeinsame Dokumentation weicht ab / synchronized documentation differs: $id, $name"
@@ -1821,7 +1847,7 @@ function Confirm-PARAutonomousState {
         [string] $state.status -ceq 'Completed' -and
         $state.authorityRevalidationRequired -eq $false) `
         "Autonomous-State ist nicht als abgeschlossener Lauf dieses Workers gebunden: $relative"
-    return Get-PARDocumentationImpact $Worker $Worktree $Result $state $BaseHead
+    return Get-PARDocumentationImpact $Worker $Worktree $Result $state $BaseHead -Historical:$Historical
 }
 
 function Complete-PARWorker {
@@ -2439,6 +2465,9 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                 try {
                     Complete-PARWorker $entry $workerState $entry.Worker $Campaign $Profiles `
                         $ManifestDirectory $RuntimePath $entry.ResultPath
+                    if ($Campaign.requireAutonomousPreset -and $workerState.status -in @('Completed','ReadyForMerge')) {
+                        Assert-PARCandidateReview $Campaign $campaignState $entry.Worker $ManifestDirectory
+                    }
                 } catch {
                     $workerState.status = 'Failed'
                     $workerState.summary = $_.Exception.Message
@@ -2505,6 +2534,14 @@ Do not infer remote, merge, bypass, cancellation, secret, or provider authority.
                 return
             }
             if (-not $madeProgress) {
+                if ($running.Count -eq 0) {
+                    foreach ($waiting in $nonTerminal) {
+                        $waiting.status = 'Blocked'
+                        $waiting.summary = 'No eligible successor. Check dependencies and handoff evidence before resume.'
+                    }
+                    Write-PARJsonAtomic $StatePath $campaignState
+                    break
+                }
                 Start-Sleep -Milliseconds 200
             }
         }
