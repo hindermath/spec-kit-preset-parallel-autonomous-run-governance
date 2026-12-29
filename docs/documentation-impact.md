@@ -3,9 +3,9 @@
 ## Deutsch
 
 Ein Worker bearbeitet einen Auftrag in einer eigenen Arbeitskopie. Der
-Koordinator verarbeitet nur aktuelle Nachweise. Für die Planung mit Parallel
-0.4.0 brauchst du das aktive Autonomous-Preset ab 0.6.0 in jedem Projekt und
-neben dem Koordinator. Der Koordinator verwendet den Validator aus seiner
+Koordinator verarbeitet nur aktuelle Nachweise. Prüfe vor dem Start `requiredDocumentationWrites` gegen `documentationWrites`.
+Verwende in jedem Projekt und neben dem Koordinator den zugehörigen
+Autonomous-Prüfer mit `documentation-links`. Der Koordinator verwendet den Validator aus seiner
 eigenen vertrauenswürdigen Installation.
 
 1. Beginne mit der [Manifestvorlage](../templates/parallel-campaign-template.json).
@@ -48,8 +48,9 @@ eigenen vertrauenswürdigen Installation.
 ## English
 
 A worker processes an assignment in its own worktree. The coordinator accepts
-current evidence only. Use Parallel 0.4.0 with Autonomous 0.6.0 or later
-enabled in each project and beside the coordinator. The coordinator uses the
+current evidence only. Check `requiredDocumentationWrites` against `documentationWrites`.
+Use the matching Autonomous validator with `documentation-links` enabled
+in each project and beside the coordinator. The coordinator uses the
 validator from its own trusted installation.
 
 1. Start with the [manifest template](../templates/parallel-campaign-template.json).
@@ -82,3 +83,33 @@ validator from its own trusted installation.
    paths in the integrated project. Technical checks cover file paths and
    hashes. Review semantic accuracy, anchors, external targets and personal
    acceptance separately.
+
+## Dokumente vor der Übergabe / Documents before handoff
+
+DE: Vergleiche bei Planung und Abschluss alle Leserwege mit dem Gesamtdiff seit dem
+gebundenen Start. Je betroffenem Pfad genau ein Eigentümer in `affectedDocuments`. Ein
+Eintrag in `reviewedDocuments` ist nur eine Prüfung. Geänderte Quelle separat als
+`UpdateRequired` führen. Für `GeneratedUpdate` nur Ausgaben angeben, die Quelle in
+`generatedSource.path` referenzieren. Nach dem Rendern Ausgabe neu lesen, Hash und relative
+Ziele prüfen. Fehlende, ignorierte oder doppelt zugeordnete Pflichtdateien sperren die
+Übergabe.
+
+Prüfe Beispiele vom dokumentierten Startordner aus mit den ausgelieferten Dateien.
+Vergleiche Ergebnis, Fehler, Korrektur und Ende. Protokolliere die beobachteten Werte. Nutze
+vor jeder Übergabe dieselbe vertrauenswürdige 1.2-Prüfung wie beim Abschluss. Bei Korrektur
+nur betroffene Prüfungen und Abhängigkeiten in einer neuen, separat autorisierten Kopie
+unabhängig wiederholen. Originalstatus und Quittungen erhalten. Neue ID mit Vorgänger-ID,
+Hash, Basis, Umfang und Anlass verknüpfen.
+
+EN: At planning and closeout check reader paths against the cumulative diff from the bound
+base. Assign one owner per affected path in `affectedDocuments`. Listing a file in
+`reviewedDocuments` only records inspection. Give each edited source its own
+`UpdateRequired` decision. List only outputs under `GeneratedUpdate` and reference the
+source in `generatedSource.path`. Reopen rendered files, verify hashes and relative targets.
+Missing, ignored or multiply assigned required files block handoff.
+
+Exercise examples from the documented starting directory against shipped files. Record
+observed success, error, correction and exit. Before each handoff use the same trusted 1.2
+check as at closeout. For corrections independently repeat affected checks and their
+dependants in a fresh, separately authorized copy. Preserve the original status and
+receipts. Link the new ID to the former ID, digest, base, scope and reason.

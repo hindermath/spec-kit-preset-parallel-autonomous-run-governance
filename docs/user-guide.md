@@ -4,11 +4,11 @@ DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dok
 
 Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
 
-<!-- current-package: 0.4.1 -->
+<!-- current-package: 0.5.0 -->
 
-Paketkennung: **v0.4.1**. [Vorbereitung und Veröffentlichungsgrenze](release-0.4.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.5.0**. [Vorbereitung und Veröffentlichungsgrenze](release-0.5.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.4.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.5.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.8-validation.md).
 
@@ -81,7 +81,7 @@ Rollen beschreiben Aufgaben, keinen Modellnamen und keine Qualitätsgarantie. Ma
 
 Eine modellfreie Skriptprüfung und eine Agentenbewertung sind verschiedene Tätigkeiten. Modellaufrufe, auch Zugangs-Preflights, können trotz read-only-Verhalten Kontingent verbrauchen. Diese Dokumentation beauftragt keine Probe und keinen Anbieterwechsel. Sie enthält keine neue dynamische Routing-Implementierung.
 
-Parallel **0.4.1** erfordert Autonomous **>=0.6.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
+Parallel **0.5.0** erfordert Autonomous **>=0.7.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
 
 <a id="help"></a>
 

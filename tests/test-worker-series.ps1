@@ -20,6 +20,31 @@ $runner = Join-Path $PSScriptRoot 'fixture-worker.ps1'
 function Assert-Series($Test, $Message) {
     if (-not $Test) { throw $Message }
 }
+# Exercise actual pure coordinator helpers without invoking the campaign entry point.
+$tree = [Management.Automation.Language.Parser]::ParseFile($coordinator,[ref]$null,[ref]$null)
+foreach ($fn in $tree.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and
+    $n.Name -in @('Assert-PARCondition','Add-PARReviewDocument','Assert-PARDocumentationPlan','Invoke-PARGit')},$false)) {
+    . ([scriptblock]::Create($fn.Extent.Text))
+}
+$registry = @{}
+$reference = @{path='guide.src';changed=$true;decision=$null;sha256='a'}
+Add-PARReviewDocument $registry $repo $reference 'first'
+$owner = $reference.Clone()
+$owner.decision = 'UpdateRequired'
+Add-PARReviewDocument $registry $repo $owner 'second'
+Add-PARReviewDocument $registry $repo $reference 'read'
+$owner2 = $owner.Clone()
+$owner2.decision = 'GeneratedUpdate'
+$conflict = $false
+try { Add-PARReviewDocument $registry $repo $owner2 'third' } catch { $conflict = $_.Exception.Message -like '*conflicting reviews*' }
+Assert-Series $conflict 'Reject a conflicting writer before handoff.'
+$missing = $false
+try { Assert-PARDocumentationPlan @{runId='example';documentationWrites=@();requiredDocumentationWrites=@('guide.src')} }
+catch { $missing = $_.Exception.Message -like '*missing write*' }
+Assert-Series $missing 'Missing write was accepted.'
+$probe = Invoke-PARGit $PSScriptRoot @('rev-parse','--verify','refs/heads/does-not-exist-for-fixture') -AllowFailure
+Assert-Series ($probe.ExitCode -ne 0 -and $probe.Output.Count -eq 0 -and $probe.StandardError.Length -gt 0) 'Git diagnostics appeared as paths.'
+
 function Write-SeriesJson($Path, $Value) {
     $Value | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $Path -Encoding utf8NoBOM
 }
@@ -68,9 +93,9 @@ try {
         'Fixture' | Set-Content $path
     }
     $presetFile = Join-Path $preset 'preset.yml'
-    'preset:', '  version: "0.6.0"', '  file: "commands/speckit.autonomous.md"' | Set-Content $presetFile
+    'preset:', '  version: "0.7.0"', '  file: "commands/speckit.autonomous.md"' | Set-Content $presetFile
     Write-SeriesJson (Join-Path $repo '.specify/presets/.registry') @{presets=@{'autonomous-run-governance'=@{
-        version='0.6.0'; enabled=$true; manifest_hash="sha256:$((Get-FileHash $presetFile).Hash.ToLowerInvariant())"
+        version='0.7.0'; enabled=$true; manifest_hash="sha256:$((Get-FileHash $presetFile).Hash.ToLowerInvariant())"
     }}}
     [IO.File]::WriteAllText((Join-Path $repo 'README.md'),'Test')
     Invoke-SeriesGit @('add','.')
@@ -103,7 +128,7 @@ try {
     }
     Invoke-SeriesAction Start
     $data = Read-SeriesState
-    Assert-Series ($data.status -eq 'Completed' -and (Test-Path "$runtime/worktrees/short/volume-2.txt")) 'Second step did not consume first uncommitted output'
+    Assert-Series ($data.status -eq 'Completed' -and (Test-Path "$runtime/worktrees/short/volume-2.txt")) ("Second step did not consume first uncommitted output. " + ($data.workers.summary -join ' | '))
     Assert-Series ([IO.File]::ReadAllText("$runtime/worktrees/long/volume-3.txt") -ceq 'seed/1/2/3') 'Broken chain'
     Assert-Series ($data.maximumObservedConcurrency -eq 2) 'Independent workers did not overlap'
     Assert-Series ($data.workers[0].series.Count -eq 2 -and $data.workers[1].series.Count -eq 3) 'Incorrect series lengths'
@@ -209,10 +234,11 @@ try {
     Write-SeriesJson $manifest $campaign
     Write-SeriesJson $config $runnerConfiguration
     Invoke-SeriesAction Validate
-    Invoke-SeriesAction Start -Reject
+    Invoke-SeriesAction Start
     $conflict = Read-SeriesState
-    Assert-Series ($conflict.status -eq 'Failed' -and $conflict.documentationReview.status -eq 'Failed' -and
-        $conflict.maximumObservedConcurrency -eq 1 -and $conflict.events[-1].summary -match 'conflicting reviews') 'Shared document conflict was ignored'
+    Assert-Series ($conflict.status -eq 'Failed' -and $conflict.maximumObservedConcurrency -eq 1 -and
+        @($conflict.workers | Where-Object status -eq 'Completed').Count -eq 1 -and
+        @($conflict.workers | Where-Object { $_.status -eq 'Failed' -and $_.summary -match 'conflicting reviews' }).Count -eq 1) 'Shared document conflict was ignored'
     Invoke-SeriesAction Consolidate -Reject
     Write-Output 'PASS: conflicting shared document versions block consolidation'
 } finally {

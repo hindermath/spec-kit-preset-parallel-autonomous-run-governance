@@ -13,7 +13,7 @@ EN: From 0.4.0 declare `documentationWrites` per worker or series step and [veri
 Symptom:
 
 ```text
-autonomous-run-governance >= 0.6.0 fehlt oder ist deaktiviert
+autonomous-run-governance >= 0.7.0 fehlt oder ist deaktiviert
 ```
 
 Pruefe im betroffenen Worker-Repository:
