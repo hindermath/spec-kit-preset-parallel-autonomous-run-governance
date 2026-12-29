@@ -9,7 +9,7 @@ $ARGUMENTS
 ```
 
 Require an accepted campaign manifest, local runner-profile binding, explicit
-delivery authority, and `autonomous-run-governance >= 0.6.0` in every worker
+delivery authority, and `autonomous-run-governance >= 0.7.0` in every worker
 repository.
 
 Resolve the shared project learner and accessibility policy before scheduling.

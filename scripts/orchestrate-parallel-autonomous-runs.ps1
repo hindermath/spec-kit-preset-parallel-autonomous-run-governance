@@ -652,7 +652,7 @@ function Test-PARAutonomousPreset {
         $registry = Read-PARJson $registryPath
         if (-not $registry.presets.ContainsKey('autonomous-run-governance')) { return $false }
         $entry = $registry.presets['autonomous-run-governance']
-        if ($entry.enabled -isnot [bool] -or -not $entry.enabled -or [version] $entry.version -lt [version] '0.6.0') { return $false }
+        if ($entry.enabled -isnot [bool] -or -not $entry.enabled -or [version] $entry.version -lt [version] '0.7.0') { return $false }
         $presetRoot = Join-Path $root '.specify/presets/autonomous-run-governance'
         $physicalPresetRoot = Resolve-PARPhysicalPath $presetRoot
         if (-not $physicalPresetRoot.StartsWith($prefix, $comparison) -or
@@ -1243,7 +1243,7 @@ function Test-PARCampaign {
             Assert-PARCondition ($dirty.Output.Count -eq 0) "Repository ist nicht sauber: $repository"
         }
         if ([bool] $Campaign.requireAutonomousPreset) {
-            Assert-PARCondition (Test-PARAutonomousPreset $repository) "autonomous-run-governance >= 0.6.0 fehlt oder ist deaktiviert: $repository"
+            Assert-PARCondition (Test-PARAutonomousPreset $repository) "autonomous-run-governance >= 0.7.0 fehlt oder ist deaktiviert: $repository"
         }
     }
 
@@ -2278,7 +2278,7 @@ function Invoke-PARStart {
                 $featureInput = Resolve-PARFeatureInput $worktree ([string] $worker.featureInput)
                 if ([bool] $Campaign.requireAutonomousPreset) {
                     Assert-PARCondition (Test-PARAutonomousPreset $worktree) `
-                        "autonomous-run-governance >= 0.6.0 fehlt oder ist im Worker-Checkout deaktiviert: $worktree"
+                        "autonomous-run-governance >= 0.7.0 fehlt oder ist im Worker-Checkout deaktiviert: $worktree"
                 }
                 if ([bool] $script:CurrentIntakeReview.required -and -not $isSeries) {
                     $expectedInputHash = $script:CurrentIntakeWorkerHashes[[string] $worker.workerId]

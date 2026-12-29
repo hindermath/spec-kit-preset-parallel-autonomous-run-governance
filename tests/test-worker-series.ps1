@@ -93,9 +93,9 @@ try {
         'Fixture' | Set-Content $path
     }
     $presetFile = Join-Path $preset 'preset.yml'
-    'preset:', '  version: "0.6.0"', '  file: "commands/speckit.autonomous.md"' | Set-Content $presetFile
+    'preset:', '  version: "0.7.0"', '  file: "commands/speckit.autonomous.md"' | Set-Content $presetFile
     Write-SeriesJson (Join-Path $repo '.specify/presets/.registry') @{presets=@{'autonomous-run-governance'=@{
-        version='0.6.0'; enabled=$true; manifest_hash="sha256:$((Get-FileHash $presetFile).Hash.ToLowerInvariant())"
+        version='0.7.0'; enabled=$true; manifest_hash="sha256:$((Get-FileHash $presetFile).Hash.ToLowerInvariant())"
     }}}
     [IO.File]::WriteAllText((Join-Path $repo 'README.md'),'Test')
     Invoke-SeriesGit @('add','.')

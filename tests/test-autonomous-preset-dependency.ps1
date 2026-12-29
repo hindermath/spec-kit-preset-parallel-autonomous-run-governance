@@ -156,25 +156,25 @@ try {
     $missing = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($missing.ExitCode -ne 0) `
         'Missing autonomous-run-governance preset was accepted.'
-    Assert-DependencyTest ($missing.Output -match 'autonomous-run-governance >= 0\.6\.0') `
+    Assert-DependencyTest ($missing.Output -match 'autonomous-run-governance >= 0\.7\.0') `
         'Missing dependency did not produce the expected preflight finding.'
 
-    Set-AutonomousRegistry $repository '0.6.0' $false
+    Set-AutonomousRegistry $repository '0.7.0' $false
     $disabled = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($disabled.ExitCode -ne 0) `
         'Disabled autonomous-run-governance preset was accepted.'
 
-    Set-AutonomousRegistry $repository '0.5.1' $true
+    Set-AutonomousRegistry $repository '0.6.0' $true
     $outdated = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($outdated.ExitCode -ne 0) `
         'Outdated autonomous-run-governance preset was accepted.'
 
-    Set-AutonomousRegistry $repository '0.6.0' $true
+    Set-AutonomousRegistry $repository '0.7.0' $true
     $minimum = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($minimum.ExitCode -eq 0) `
         "Minimum supported autonomous preset failed validation: $($minimum.Output)"
 
-    Set-AutonomousRegistry $repository '0.6.1' $true
+    Set-AutonomousRegistry $repository '0.7.1' $true
     $current = Invoke-DependencyValidation $manifest $runnerConfig
     Assert-DependencyTest ($current.ExitCode -eq 0) `
         "Current autonomous preset failed validation: $($current.Output)"
@@ -371,7 +371,7 @@ try {
     & git -C $repository add -u
     & git -C $repository commit -m 'test: missing autonomous core payload' | Out-Null
     $baseWithoutPayload = (& git -C $repository rev-parse HEAD).Trim()
-    Set-AutonomousRegistry $repository '0.6.0' $true
+    Set-AutonomousRegistry $repository '0.7.0' $true
     $campaign.workers[0].baseRef = $baseWithoutPayload
     $campaign.workers[0].branch = 'parallel/dependency/missing-payload'
     Write-DependencyJson $manifest $campaign

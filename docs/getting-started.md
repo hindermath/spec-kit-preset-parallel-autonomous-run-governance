@@ -15,7 +15,7 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 ### Voraussetzungen
 
 1. Spec Kit `>=0.8.3` ist installiert.
-2. Preset 7 `>=0.6.0` ist in jedem Worker-Repository aktiv.
+2. Preset 7 `>=0.7.0` ist in jedem Worker-Repository aktiv.
 3. Preset 8 `>=0.4.0` ist im Koordinatorprojekt aktiv.
 4. Jedes Repository ist ein Git-Worktree mit bekanntem sauberem Ausgangsstand.
 5. Manifest und Runner-Konfiguration enthalten keine Secrets.
@@ -25,8 +25,8 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 ### Installationsreihenfolge nach Archivfreigabe / Install after archive release
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.6.0.zip --priority 70
-specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.1.zip --priority 80
+specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
+specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.0.zip --priority 80
 ```
 
 ```bash
@@ -99,7 +99,7 @@ Parallelitaet, Runner-Familien, Stop-Status und naechsten exakten Schritt.
 
 ### Prerequisites
 
-Spec Kit `>=0.8.3`, Preset 7 `>=0.6.0` in every worker repository, and Preset
+Spec Kit `>=0.8.3`, Preset 7 `>=0.7.0` in every worker repository, and Preset
 8 `>=0.4.0` in the coordinator project are required. Repositories have known
 clean bases, manifest and local runners contain no secrets, authority is
 explicit, and `maxConcurrency` is between `1` and `3`.
