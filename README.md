@@ -1,5 +1,31 @@
 # Parallel Autonomous Run Governance
 
+[Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
+
+Koordiniere unabhängige Arbeiten und prüfe vor dem Zusammenführen, ob sie zusammenpassen.
+
+<a id="preset-start"></a>
+
+## Einstieg / Getting started
+
+**v0.5.0** · Spec Kit `>=0.8.3` · Priorität / Priority **80**
+
+1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info parallel-autonomous-run-governance` mit der [Paketbeschreibung](preset.yml). Jedes Arbeitsprojekt braucht Autonomous Run ab 0.7.0. Prüfe die [Voraussetzungen](docs/getting-started.md).
+3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
+
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.0) · [Versionshinweise v0.5.0](docs/release-0.5.0-validation.md) · [Früherer Nachweis v0.2.8](docs/release-0.2.8-validation.md)
+
+**English**
+
+Coordinate independent tasks and check that their results fit together before combining them. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Each worker project needs Autonomous Run 0.7.0 or later. Check the [prerequisites](docs/getting-started.md). [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+
+## Technische Referenz / Technical reference
+
+Versionsangaben zu früheren Änderungen gelten für den jeweils genannten Stand. Das Paket und die installierte Version können voneinander abweichen.
+
+Earlier changes apply to the versions named there. Your installation may differ from this package.
+
 DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](docs/documentation-impact.md).
 
 EN: From 0.4.0 declare `documentationWrites` per worker or series step and [verify documentation evidence](docs/documentation-impact.md).
@@ -39,6 +65,10 @@ guide. Behavior and authority boundaries remain unchanged.*
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
 Version `0.5.0` | Priority `80` | Spec Kit `>=0.8.3`
+
+Das aktuelle Beispiel verbindet Autonomous Run 0.7.0 mit Parallel Autonomous Run 0.5.0. Frühere Versionspaare belegen nur den damaligen Stand.
+
+The current example pairs Autonomous Run 0.7.0 with Parallel Autonomous Run 0.5.0.
 
 Historical note: version 0.2.6 aligned its installation examples with
 Autonomous Run Governance 0.3.6. The historical documentation example uses
@@ -145,12 +175,16 @@ Fuer regulaere Kampagnen gilt:
 - `requireAutonomousPreset: false` ist nur fuer interne isolierte
   Test-Fixtures vorgesehen und kein unterstuetzter Produktionsmodus.
 
+<a id="preset-install"></a>
+
 ### In fuenf Minuten vorbereiten
 
 1. Nach Freigabe des Archivs Preset 7, danach Preset 8 installieren.
 
    ```bash
+   # Je Arbeitsprojekt / In each worker project
    specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
+   # Im Koordinatorprojekt / In the coordinator project
    specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.0.zip --priority 80
    ```
 
