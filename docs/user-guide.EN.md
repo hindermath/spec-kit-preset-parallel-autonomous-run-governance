@@ -1,10 +1,10 @@
 # Parallel Autonomous Run Governance – User guide
 
-<!-- current-package: 0.5.0 -->
+<!-- current-package: 0.5.1 -->
 
 [Deutsch](user-guide.md) · [English overview](../README.EN.md) · [Technical reference](../README.md)
 
-**v0.5.0** · [Release](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.0) · [Version notes v0.5.0](release-0.5.0-validation.md) · [Earlier record v0.2.8](release-0.2.8-validation.md)
+**v0.5.1** · [Release](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases) · [Version notes v0.5.1](release-0.5.1-validation.md) · [Earlier record v0.2.8](release-0.2.8-validation.md)
 
 [Start](#start) · [Example](#example) · [Terms](#terms) · [Roles](#routing) · [Troubleshooting](#help) · [Sources](#references)
 
@@ -27,7 +27,7 @@ specify preset info parallel-autonomous-run-governance
 specify preset resolve parallel-campaign-template
 ~~~
 
-Expect `info` to show `parallel-autonomous-run-governance` at v0.5.0. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
+Expect `info` to show `parallel-autonomous-run-governance` at v0.5.1. `resolve` shows which source provides the template. Check that source before use. If it differs, check the project profile first.
 
 <a id="example"></a>
 
@@ -53,7 +53,7 @@ EN: From 0.4.0 declare `documentationWrites` per worker or series step and [veri
 
 From 0.3.0 a worker can process ordered requests in the same worktree. [Configure and resume a series](worker-series.md).
 
-Parallel **0.5.0** requires Autonomous **>=0.7.0**. Current examples do not claim a new live campaign test.
+Parallel **0.5.1** requires Autonomous **>=0.7.0**. Current examples do not claim a new live campaign test.
 
 <a id="terms"></a>
 
@@ -81,7 +81,7 @@ A role describes the type of task. The table shows the assignments in [model-rou
 
 `script-only` means a script handles the task without a model. Installation leaves the model unchanged. Where roles overlap, the autonomous workflow uses the strongest required role. Priority orders templates. Even an access check can use quota and needs separate approval.
 
-Parallel **0.5.0** requires Autonomous **>=0.7.0**. Current examples do not claim a new live campaign test.
+Parallel **0.5.1** requires Autonomous **>=0.7.0**. Current examples do not claim a new live campaign test.
 
 <a id="help"></a>
 

@@ -8,17 +8,21 @@ Koordiniere unabhängige Arbeiten und prüfe vor dem Zusammenführen, ob sie zus
 
 ## Einstieg / Getting started
 
-**v0.5.0** · Spec Kit `>=0.8.3` · Priorität / Priority **80**
+**v0.5.1** · Spec Kit `>=0.8.3` · Priorität / Priority **80**
 
 1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
 2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info parallel-autonomous-run-governance` mit der [Paketbeschreibung](preset.yml). Jedes Arbeitsprojekt braucht Autonomous Run ab 0.7.0. Prüfe die [Voraussetzungen](docs/getting-started.md).
 3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.0) · [Versionshinweise v0.5.0](docs/release-0.5.0-validation.md) · [Früherer Nachweis v0.2.8](docs/release-0.2.8-validation.md)
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases) · [Versionshinweise v0.5.1](docs/release-0.5.1-validation.md) · [Früherer Nachweis v0.2.8](docs/release-0.2.8-validation.md)
+
+Installiere v0.5.1 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.5.1 only once the release page lists this version and its verified archive.
 
 **English**
 
-Coordinate independent tasks and check that their results fit together before combining them. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Each worker project needs Autonomous Run 0.7.0 or later. Check the [prerequisites](docs/getting-started.md). [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+Coordinate independent tasks and check that their results fit together before combining them. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Each worker project needs Autonomous Run 0.7.1 or later. Check the [prerequisites](docs/getting-started.md). [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
 ## Technische Referenz / Technical reference
 
@@ -36,11 +40,11 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 
 [Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
 
-<!-- current-package: 0.5.0 -->
+<!-- current-package: 0.5.1 -->
 
-Paketkennung: **v0.5.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.5.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.5.1**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.5.1-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.5.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.5.1. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.8-validation.md).
 
@@ -64,11 +68,11 @@ guide. Behavior and authority boundaries remain unchanged.*
 
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
-Version `0.5.0` | Priority `80` | Spec Kit `>=0.8.3`
+Version `0.5.1` | Priority `80` | Spec Kit `>=0.8.3`
 
-Das aktuelle Beispiel verbindet Autonomous Run 0.7.0 mit Parallel Autonomous Run 0.5.0. Frühere Versionspaare belegen nur den damaligen Stand.
+Das aktuelle Beispiel verbindet Autonomous Run 0.7.1 mit Parallel Autonomous Run 0.5.1. Frühere Versionspaare belegen nur den damaligen Stand.
 
-The current example pairs Autonomous Run 0.7.0 with Parallel Autonomous Run 0.5.0.
+The current example pairs Autonomous Run 0.7.1 with Parallel Autonomous Run 0.5.1.
 
 Historical note: version 0.2.6 aligned its installation examples with
 Autonomous Run Governance 0.3.6. The historical documentation example uses
@@ -185,7 +189,7 @@ Fuer regulaere Kampagnen gilt:
    # Je Arbeitsprojekt / In each worker project
    specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
    # Im Koordinatorprojekt / In the coordinator project
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.0.zip --priority 80
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.1.zip --priority 80
    ```
 
 2. Beide Presets pruefen:
