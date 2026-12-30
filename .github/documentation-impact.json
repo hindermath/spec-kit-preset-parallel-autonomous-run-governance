@@ -1,144 +1,53 @@
 {
-  "changedPaths": [
-    ".github/documentation_ci.py",
-    ".github/documentation_impact.py",
-    "README.md",
-    "commands/speckit.parallel-autonomous-resume.md",
-    "commands/speckit.parallel-autonomous.md",
-    "docs/compatibility.md",
-    "docs/documentation-closeout.md",
-    "docs/documentation-impact.md",
-    "docs/getting-started.md",
-    "docs/man/orchestrate-parallel-autonomous-runs.1",
-    "docs/release-0.5.0-preparation.json",
-    "docs/release-0.5.0-validation.md",
-    "docs/troubleshooting.md",
-    "docs/user-guide.EN.md",
-    "docs/user-guide.md",
-    "preset.yml",
-    "scripts/orchestrate-parallel-autonomous-runs.ps1",
-    "templates/parallel-autonomous-runbook-template.md",
-    "templates/parallel-campaign-template.json",
-    "tests/fixtures/documentation-package.json",
-    "tests/fixtures/documentation-targets.json",
-    "tests/test-autonomous-preset-dependency.ps1",
-    "tests/test-native-agent-campaigns.ps1",
-    "tests/test-release-documentation.ps1",
-    "tests/test-release-status.ps1",
-    "tests/test-worker-series.ps1"
-  ],
-  "changeSetSha256": "8d0ecdde22db81bb79340a712783acb6bd378fc96ff87b5f4b250ab6da4a8dfb",
   "schemaVersion": "1.2",
-  "feature": "field-review-parallel-autonomous-run",
+  "feature": "preset-field-evidence",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "fix: validate cumulative documentation before worker handoff",
+      "scope": "Explain use and field evidence in the README",
       "decision": "UpdateRequired",
-      "rationale": "The procedure and its examples must match the new checks and handoff rules.",
+      "rationale": "Readers need to distinguish installation from observed results and untested behavior.",
       "documents": [
-        "README.md",
-        "commands/speckit.parallel-autonomous-resume.md",
-        "commands/speckit.parallel-autonomous.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/documentation-impact.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.5.0-validation.md",
-        "docs/troubleshooting.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md",
-        "templates/parallel-autonomous-runbook-template.md"
+        "README.md"
       ],
       "owner": "Maintainer",
       "audiences": [
-        "Contributors",
-        "Maintainers",
-        "Learners"
+        "Apprentices",
+        "Trainers",
+        "Contributors"
       ],
       "readerPaths": [
-        "README.md",
-        "docs/documentation-impact.md"
+        "README.md -> Practical use and field testing -> pinned evidence"
       ],
-      "canonicalSource": "docs/documentation-impact.md",
-      "navigationImpact": "Checked the entry points, local references and affected command paths.",
+      "canonicalSource": "README.md",
+      "navigationImpact": "New bilingual section with commit-specific links.",
       "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first, English second for shared instructions.",
+      "languageStrategy": "German first, equivalent English text.",
       "languagePartners": [],
-      "platformAndExampleProof": "Coordinator, series, dependency, conflict, stop and resume fixtures with matching Autonomous validator. Verified in isolated macOS test copies.",
+      "platformAndExampleProof": "macOS documentation checks. No new runtime or assistive technology test.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
-      "evidence": "docs/documentation-impact.md",
-      "risk": "An incomplete review can leave a stale handoff or missing instructions.",
+      "evidence": "README.md",
+      "risk": "Evidence for an earlier version could be mistaken for a current acceptance result.",
       "criticality": "Usage",
-      "reevaluationTrigger": "Change to a validator, command, generator or reader entry point.",
-      "planningReview": "Traced command, template, agent and reader surfaces before editing.",
-      "finalReview": "Reviewed the cumulative Git diff, changed guidance and test evidence.",
-      "exampleVerification": "Coordinator, series, dependency, conflict, stop and resume fixtures with matching Autonomous validator. Verified in isolated macOS test copies.",
-      "languageParity": "Reviewed paired German and English requirements.",
-      "reviewedDocuments": [
-        "README.md",
-        "commands/speckit.parallel-autonomous-resume.md",
-        "commands/speckit.parallel-autonomous.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/documentation-impact.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.5.0-validation.md",
-        "docs/troubleshooting.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md",
-        "templates/parallel-autonomous-runbook-template.md"
-      ],
+      "reevaluationTrigger": "Package, linked examples or supporting evidence change.",
+      "planningReview": "Check README entry points, guides, package versions and the scope of examples.",
+      "finalReview": "Checked both language blocks, evidence links and limits against the pinned reports and registry data.",
       "affectedDocuments": [
-        "README.md",
-        "commands/speckit.parallel-autonomous-resume.md",
-        "commands/speckit.parallel-autonomous.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/documentation-impact.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.5.0-validation.md",
-        "docs/troubleshooting.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md",
-        "templates/parallel-autonomous-runbook-template.md"
+        "README.md"
+      ],
+      "reviewedDocuments": [
+        "README.md"
       ],
       "validationResults": [
-        "PASS Coordinator, series, dependency, conflict, stop and resume fixtures with matching Autonomous validator. Verified in isolated macOS test copies.",
-        "PASS v0.5.0 manifest, install examples, documentation and release record checks"
+        "PASS Checked both language blocks, evidence links and limits against the pinned reports and registry data."
       ],
-      "changedPaths": [
-        ".github/documentation_ci.py",
-        ".github/documentation_impact.py",
-        "README.md",
-        "commands/speckit.parallel-autonomous-resume.md",
-        "commands/speckit.parallel-autonomous.md",
-        "docs/compatibility.md",
-        "docs/documentation-closeout.md",
-        "docs/documentation-impact.md",
-        "docs/getting-started.md",
-        "docs/man/orchestrate-parallel-autonomous-runs.1",
-        "docs/release-0.5.0-preparation.json",
-        "docs/release-0.5.0-validation.md",
-        "docs/troubleshooting.md",
-        "docs/user-guide.EN.md",
-        "docs/user-guide.md",
-        "preset.yml",
-        "scripts/orchestrate-parallel-autonomous-runs.ps1",
-        "templates/parallel-autonomous-runbook-template.md",
-        "templates/parallel-campaign-template.json",
-        "tests/fixtures/documentation-package.json",
-        "tests/fixtures/documentation-targets.json",
-        "tests/test-autonomous-preset-dependency.ps1",
-        "tests/test-native-agent-campaigns.ps1",
-        "tests/test-release-documentation.ps1",
-        "tests/test-release-status.ps1",
-        "tests/test-worker-series.ps1"
-      ]
+      "exampleVerification": "Checked both language blocks, evidence links and limits against the pinned reports and registry data.",
+      "languageParity": "Reviewed the German and English claims together. Manual accessibility acceptance remains open."
     }
-  ]
+  ],
+  "changedPaths": [
+    "README.md"
+  ],
+  "changeSetSha256": "afc5ac597876c6d07f22fa7e947f4207d1e8e6d679bf9d7fa2016aa04a219105"
 }
