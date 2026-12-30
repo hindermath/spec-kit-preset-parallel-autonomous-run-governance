@@ -1,10 +1,10 @@
 # Parallel Autonomous Run Governance – Anleitung
 
-<!-- current-package: 0.4.1 -->
+<!-- current-package: 0.5.0 -->
 
 [English](user-guide.EN.md) · [Technische Referenz](../README.md)
 
-**v0.4.1** · [Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.4.1) · [Versionshinweise v0.4.1](release-0.4.1-validation.md) · [Früherer Nachweis v0.2.8](release-0.2.8-validation.md)
+**v0.5.0** · [Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.0) · [Versionshinweise v0.5.0](release-0.5.0-validation.md) · [Früherer Nachweis v0.2.8](release-0.2.8-validation.md)
 
 [Start](#start) · [Beispiel](#example) · [Begriffe](#terms) · [Rollen](#routing) · [Fehlerhilfe](#help) · [Quellen](#references)
 
@@ -27,7 +27,7 @@ specify preset info parallel-autonomous-run-governance
 specify preset resolve parallel-campaign-template
 ~~~
 
-`info` soll `parallel-autonomous-run-governance` in Version v0.4.1 zeigen. `resolve` zeigt, aus welcher Quelle die Vorlage stammt. Prüfe diese Quelle vor der Nutzung. Bei Abweichungen kläre zuerst das Projektprofil.
+`info` soll `parallel-autonomous-run-governance` in Version v0.5.0 zeigen. `resolve` zeigt, aus welcher Quelle die Vorlage stammt. Prüfe diese Quelle vor der Nutzung. Bei Abweichungen kläre zuerst das Projektprofil.
 
 <a id="example"></a>
 
@@ -53,7 +53,7 @@ DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dok
 
 Ab 0.3.0 kann ein Worker mehrere Aufträge nacheinander im selben Arbeitsordner bearbeiten. [Serien einrichten und fortsetzen](worker-series.md).
 
-Parallel **0.4.1** erfordert Autonomous **>=0.6.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
+Parallel **0.5.0** erfordert Autonomous **>=0.7.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
 
 <a id="terms"></a>
 
@@ -80,6 +80,8 @@ Die Rolle beschreibt die Art der Aufgabe. Die Tabelle zeigt die Zuordnung in [mo
 | `speckit.parallel-autonomous-consolidate` | `coding-review` |
 
 `script-only` bedeutet, dass ein Skript die Aufgabe ohne Modell erledigt. Die Installation wechselt kein Modell. Treffen mehrere Vorgaben zusammen, beachtet der autonome Ablauf die stärkste erforderliche Rolle. Die Priorität regelt die Reihenfolge der Vorlagen. Auch ein reiner Zugriffstest kann Kontingent verbrauchen und braucht eine eigene Freigabe.
+
+Parallel **0.5.0** erfordert Autonomous **>=0.7.0**. Aktuelle Beispiele sind keine Behauptung eines neuen Live-Kampagnentests.
 
 <a id="help"></a>
 

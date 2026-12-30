@@ -1,7 +1,5 @@
 # Parallel Autonomous Run Governance
 
-<!-- current-package: 0.4.1 -->
-
 [Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
 Koordiniere unabhängige Arbeiten und prüfe vor dem Zusammenführen, ob sie zusammenpassen.
@@ -10,17 +8,17 @@ Koordiniere unabhängige Arbeiten und prüfe vor dem Zusammenführen, ob sie zus
 
 ## Einstieg / Getting started
 
-**v0.4.1** · Spec Kit `>=0.8.3` · Priorität / Priority **80**
+**v0.5.0** · Spec Kit `>=0.8.3` · Priorität / Priority **80**
 
 1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
-2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info parallel-autonomous-run-governance` mit der [Paketbeschreibung](preset.yml). Jedes Arbeitsprojekt braucht Autonomous Run ab 0.6.0. Prüfe die [Voraussetzungen](docs/getting-started.md).
+2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info parallel-autonomous-run-governance` mit der [Paketbeschreibung](preset.yml). Jedes Arbeitsprojekt braucht Autonomous Run ab 0.7.0. Prüfe die [Voraussetzungen](docs/getting-started.md).
 3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.4.1) · [Versionshinweise v0.4.1](docs/release-0.4.1-validation.md) · [Früherer Nachweis v0.2.8](docs/release-0.2.8-validation.md)
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases/tag/v0.5.0) · [Versionshinweise v0.5.0](docs/release-0.5.0-validation.md) · [Früherer Nachweis v0.2.8](docs/release-0.2.8-validation.md)
 
 **English**
 
-Coordinate independent tasks and check that their results fit together before combining them. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Each worker project needs Autonomous Run 0.6.0 or later. Check the [prerequisites](docs/getting-started.md). [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
+Coordinate independent tasks and check that their results fit together before combining them. Start in the project folder containing `.specify`. Check `specify preset list` before installing. Each worker project needs Autonomous Run 0.7.0 or later. Check the [prerequisites](docs/getting-started.md). [Follow the English instructions](README.EN.md) or [try the example](docs/user-guide.EN.md#example).
 
 ## Technische Referenz / Technical reference
 
@@ -38,19 +36,45 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 
 [Optionale Laufstatistik / Optional run statistics](templates/parallel-autonomous-evidence-template.md#optionale-laufstatistik--optional-run-statistics)
 
+<!-- current-package: 0.5.0 -->
+
+Paketkennung: **v0.5.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.5.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+
+<span lang="en">Package identity: v0.5.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+
+[Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.8-validation.md).
+
+Der unten verlinkte Basispaket-Nachweis bleibt historisch; dieses Paket nimmt die Quellenkorrekturen als neue Version auf.
+
+<span lang="en">The linked base-package evidence remains historical; this package includes the source corrections as a new version.</span>
+
+**Leserpfad / Reader path:** [Deutsch: Einstieg, Begriffe und Fehlerhilfe](docs/user-guide.md) · [English: start, terms and troubleshooting](docs/user-guide.EN.md).
+
+Historisches Basispaket **v0.2.8**. Der [Release-Stand](https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/releases) wird getrennt geprüft; ein Commit auf main ist noch keine Veröffentlichung oder Installation.
+
+*Historical base package v0.2.8. The release page records actual publication separately; a main-branch commit is not publication or installation.*
+
+
+Patch **0.2.8** liefert die verbesserte zweisprachige Einstiegs- und
+Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
+[Release-Nachweis / Release record](docs/release-0.2.8-validation.md).
+
+*Patch 0.2.8 packages the improved bilingual getting-started and composition
+guide. Behavior and authority boundaries remain unchanged.*
+
 Permission-bounded coordination for several isolated autonomous Spec Kit runs.
 
-Version `0.4.1` | Priority `80` | Spec Kit `>=0.8.3`
+Version `0.5.0` | Priority `80` | Spec Kit `>=0.8.3`
 
-Das aktuelle Beispiel verbindet Autonomous Run 0.6.0 mit Parallel Autonomous Run 0.4.1. Frühere Versionspaare belegen nur den damaligen Stand.
+Das aktuelle Beispiel verbindet Autonomous Run 0.7.0 mit Parallel Autonomous Run 0.5.0. Frühere Versionspaare belegen nur den damaligen Stand.
 
-The current example pairs Autonomous Run 0.6.0 with Parallel Autonomous Run 0.4.1.
+The current example pairs Autonomous Run 0.7.0 with Parallel Autonomous Run 0.5.0.
 
 Historical note: version 0.2.6 aligned its installation examples with
 Autonomous Run Governance 0.3.6. The historical documentation example uses
 Autonomous 0.4.6 with Parallel 0.2.8, not a newly claimed live field test.
 Version 0.3.0 adds optional local series. Authority and model routing remain unchanged.
-Required worker preset: `autonomous-run-governance >=0.6.0`
+Required worker preset: `autonomous-run-governance >=0.7.0`
 
 Schema 1.2 optionally binds worker scheduling to a current campaign intake
 review. Older schemas and `required: false` retain the prior behavior.
@@ -144,7 +168,7 @@ performs declared consolidation and closeout.
 Fuer regulaere Kampagnen gilt:
 
 - Preset 7 ist in **jedem** Worker-Repository installiert und aktiviert.
-- Mindestversion ist `autonomous-run-governance >=0.6.0`.
+- Mindestversion ist `autonomous-run-governance >=0.7.0`.
 - Der Standardmanifestwert ist `requireAutonomousPreset: true`.
 - Fehlende, deaktivierte oder zu alte Installationen stoppen den Preflight,
   bevor ein Worker startet.
@@ -159,9 +183,9 @@ Fuer regulaere Kampagnen gilt:
 
    ```bash
    # Je Arbeitsprojekt / In each worker project
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.6.0.zip --priority 70
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
    # Im Koordinatorprojekt / In the coordinator project
-   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.1.zip --priority 80
+   specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.0.zip --priority 80
    ```
 
 2. Beide Presets pruefen:
@@ -217,7 +241,7 @@ commit, push, merge, bypass, secret, or provider authority.
 For regular campaigns:
 
 - Preset 7 is installed and enabled in **every** worker repository.
-- The minimum is `autonomous-run-governance >=0.6.0`.
+- The minimum is `autonomous-run-governance >=0.7.0`.
 - The default manifest sets `requireAutonomousPreset: true`.
 - Missing, disabled, or outdated installations fail preflight before any
   worker starts.
