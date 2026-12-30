@@ -40,7 +40,7 @@
       "criticality": "Usage",
       "reevaluationTrigger": "Package, linked examples or supporting evidence change.",
       "planningReview": "Check README entry points, guides, package versions and the scope of examples.",
-      "finalReview": "Reviewed the two introductions, installation links and example versions against preset.yml.",
+      "finalReview": "Rechecked the bilingual reader paths, release references and examples after integrating the field report links from main. The field evidence retains its original scope.",
       "affectedDocuments": [
         "README.EN.md",
         "README.md",
@@ -91,5 +91,5 @@
     "docs/user-guide.EN.md",
     "docs/user-guide.md"
   ],
-  "changeSetSha256": "aee54f112006122aaed1226fc4049ac488abdc8f25fcce7239ca011362832a2f"
+  "changeSetSha256": "9c512242a9ea6c437f47d27f2deb926916ec35ad32f604be48f7d90ff53f120c"
 }

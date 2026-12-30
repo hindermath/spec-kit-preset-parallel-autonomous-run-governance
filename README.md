@@ -322,3 +322,22 @@ Existing rules remain unchanged without this profile.
 Pause descendants for pending receipts. Independent series may continue.
 Campaign-wide integrity and security stops still apply. Carry the digest
 in worker evidence and check the combined result at consolidation.
+
+## Einsatz und Feldtests / Practical use and field testing
+
+- **Praktischer Einsatz** — [Show-CommandTui400][practice-1] und [absdd-image-sandbox][practice-2] führen v0.2.13 als aktiviert.
+- **Feldtest** — [Szenario A][practice-field] (`NotCovered`) mit C# auf macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. Die Einzelserie prüfte keine Kampagnensteuerung. [Frühere Kampagne][practice-history] mit v0.1.2 auf macOS 26.5.2. Alle 24 Worker in sechs Sprachen erreichten `ReadyForMerge`.
+- **Kontinuierliche Verbesserung** — Zwei gleichzeitige Einzelserien reichen dafür nicht aus. Das Runbook trennt die Kampagnenprüfung deshalb ab. [Gegenproben im Runbook][practice-next-de]
+- **Aussagegrenzen** — Die Register belegen die Installation. Szenario A nennt keine getestete Preset-Version. Der frühere Versuch belegt höchstens drei gleichzeitige Worker.
+
+- **Practical use** — [Show-CommandTui400][practice-1] and [absdd-image-sandbox][practice-2] list v0.2.13 as enabled.
+- **Field testing** — [Scenario A][practice-field] (`NotCovered`) with C# on macOS 27.2, .NET SDK 11.0.100, `LocalImplementation`. The single series did not exercise campaign control. [Earlier campaign][practice-history] with v0.1.2 on macOS 26.5.2. All 24 workers across six languages reached `ReadyForMerge`.
+- **Continuous improvement** — Two concurrent series cannot establish campaign control. The runbook gives it a separate check. [Runbook follow-up checks][practice-next-en]
+- **Evidence boundaries** — The registries establish installation. Scenario A does not identify the tested preset version. The earlier campaign demonstrated at most three concurrent workers.
+
+[practice-1]: https://github.com/hindermath/Show-CommandTui400/blob/23ea9610ebe285dbbf437d86482b57db2714759b/.specify/presets/.registry
+[practice-2]: https://github.com/hindermath/absdd-image-sandbox/blob/6b9d216d52f3e45bab8395c3b4827d6807e79c5e/.specify/presets/.registry
+[practice-field]: https://github.com/hindermath/home-baseline/blob/13e2a2aea8d8a602f99ba8fcbbebb72129aa4f6b/docs/runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md#evidence-coverage-limits
+[practice-history]: https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/blob/b8c68196fdbbdd5efb571d3cb29326b5ab218541/docs/field-evidence/secure-casetracker-native-field-2026-07-18.md#ergebnis--result
+[practice-next-de]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#gegenproben-aus-dem-gemeinsamen-ac-lauf
+[practice-next-en]: https://github.com/hindermath/home-baseline/blob/aee99015dae1104203b55abf166aa67f89993fd1/docs/runbooks/preset-e2e/README.md#follow-up-checks-from-the-joint-ac-run
