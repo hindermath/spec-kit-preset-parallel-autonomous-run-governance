@@ -1,8 +1,8 @@
 # Erste Kampagne / First Campaign
 
-„Preset 7“ meint Autonomous Run im jeweiligen Arbeitsprojekt, „Preset 8“ Parallel Autonomous Run im Koordinator. Das Beispiel verwendet 0.7.0 und 0.5.0. Die Prioritäten 70 und 80 ordnen Vorlagen. Jede Ausführung braucht eine eigene Berechtigung.
+„Preset 7“ meint Autonomous Run im jeweiligen Arbeitsprojekt, „Preset 8“ Parallel Autonomous Run im Koordinator. Das Beispiel verwendet 0.7.1 und 0.5.1. Die Prioritäten 70 und 80 ordnen Vorlagen. Jede Ausführung braucht eine eigene Berechtigung.
 
-“Preset 7” refers to Autonomous Run in each worker project and “Preset 8” to Parallel Autonomous Run in the coordinator. The example uses 0.7.0 and 0.5.0. Priorities 70 and 80 order templates. Running work requires separate authority.
+“Preset 7” refers to Autonomous Run in each worker project and “Preset 8” to Parallel Autonomous Run in the coordinator. The example uses 0.7.1 and 0.5.1. Priorities 70 and 80 order templates. Running work requires separate authority.
 
 DE: Ab 0.4.0 je Worker oder Serienschritt `documentationWrites` angeben und [Dokumentationsnachweise prüfen](documentation-impact.md).
 
@@ -32,7 +32,7 @@ From 0.3.0 a worker can process ordered requests in the same worktree. [Configur
 # Je Arbeitsprojekt / In each worker project
 specify preset add --from https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip --priority 70
 # Im Koordinatorprojekt / In the coordinator project
-specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.0.zip --priority 80
+specify preset add --from https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.1.zip --priority 80
 ```
 
 ```bash
